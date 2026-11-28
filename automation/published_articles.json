@@ -1,10 +1,5 @@
 [
   {
-    "title": "How to Build a GTM Tech Stack That Actually Feeds Your Pipeline",
-    "slug": "how-to-build-a-gtm-tech-stack-that-actually-feeds-your-pipeline",
-    "category": "GTM Strategy"
-  },
-  {
     "title": "What Is a Lead in CRM? Lead Management From Capture to Conversion",
     "slug": "what-is-a-lead-in-crm-lead-management-from-capture-to-conversion-2",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "How AI Agents Are Rewriting B2B Lead Generation in 2026",
     "slug": "how-ai-agents-are-rewriting-b2b-lead-generation-in-2026",
     "category": "AI in Sales"
+  },
+  {
+    "title": "Why B2B Podcasts Are Winning Where Search Can't Reach",
+    "slug": "why-b2b-podcasts-are-winning-where-search-cant-reach",
+    "category": "CRM News"
   }
 ]

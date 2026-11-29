@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is a Lead in CRM? Lead Management From Capture to Conversion",
-    "slug": "what-is-a-lead-in-crm-lead-management-from-capture-to-conversion-2",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "What Is an Opportunity in CRM? A Complete Guide to Sales Opportunities",
     "slug": "what-is-an-opportunity-in-crm-a-complete-guide-to-sales-opportunities-2",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "Why B2B Podcasts Are Winning Where Search Can't Reach",
     "slug": "why-b2b-podcasts-are-winning-where-search-cant-reach",
     "category": "CRM News"
+  },
+  {
+    "title": "Insightly vs HubSpot: Best CRM for Project-Based Sales Teams",
+    "slug": "insightly-vs-hubspot-best-crm-for-project-based-sales-teams-2",
+    "category": "Tool Comparison"
   }
 ]

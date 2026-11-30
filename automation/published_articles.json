@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is a CRM Pipeline? Stages, Deals and Pipeline Management Explained",
-    "slug": "what-is-a-crm-pipeline-stages-deals-and-pipeline-management-explained-3",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "CRM Pipeline Stages: How to Build the Right Sales Process",
     "slug": "crm-pipeline-stages-how-to-build-the-right-sales-process-4",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "Types of CRM: Operational, Analytical and Collaborative Explained",
     "slug": "types-of-crm-operational-analytical-and-collaborative-explained-2",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "How to Build a GTM Pipeline That Won't Leak Data or Deals",
+    "slug": "how-to-build-a-gtm-pipeline-that-wont-leak-data-or-deals",
+    "category": "GTM Strategy"
   }
 ]

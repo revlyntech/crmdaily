@@ -1,10 +1,5 @@
 [
   {
-    "title": "CRM Pipeline Stages: How to Build the Right Sales Process",
-    "slug": "crm-pipeline-stages-how-to-build-the-right-sales-process-4",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "Pipedrive vs HubSpot: Which CRM Fits SMBs Best?",
     "slug": "pipedrive-vs-hubspot-which-crm-fits-smbs-best-2",
     "category": "Tool Comparison"
@@ -298,5 +293,10 @@
     "title": "How to Build a GTM Pipeline That Won't Leak Data or Deals",
     "slug": "how-to-build-a-gtm-pipeline-that-wont-leak-data-or-deals",
     "category": "GTM Strategy"
+  },
+  {
+    "title": "What Are the Core Components of a CRM System?",
+    "slug": "what-are-the-core-components-of-a-crm-system-5",
+    "category": "CRM Fundamentals"
   }
 ]

@@ -1,10 +1,5 @@
 [
   {
-    "title": "Pipedrive vs HubSpot: Which CRM Fits SMBs Best?",
-    "slug": "pipedrive-vs-hubspot-which-crm-fits-smbs-best-2",
-    "category": "Tool Comparison"
-  },
-  {
     "title": "What Is a Sales Funnel? CRM Pipeline vs Sales Funnel Explained",
     "slug": "what-is-a-sales-funnel-crm-pipeline-vs-sales-funnel-explained-2",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "What Are the Core Components of a CRM System?",
     "slug": "what-are-the-core-components-of-a-crm-system-5",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "What Defence Procurement Failures Teach CRM Teams",
+    "slug": "what-defence-procurement-failures-teach-crm-teams",
+    "category": "CRM News"
   }
 ]

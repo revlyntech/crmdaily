@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is LTV? The Metric That Should Drive Every Sales Decision",
-    "slug": "what-is-ltv-the-metric-that-should-drive-every-sales-decision",
-    "category": "Explainer"
-  },
-  {
     "title": "Rox AI Sales Tool Review: Can It Challenge Salesforce?",
     "slug": "rox-ai-sales-tool-review-can-it-challenge-salesforce",
     "category": "Tool Reviews"
@@ -298,5 +293,10 @@
     "title": "Monday CRM vs Pipedrive: Best for Visual Pipeline Teams",
     "slug": "monday-crm-vs-pipedrive-best-for-visual-pipeline-teams",
     "category": "Tool Comparison"
+  },
+  {
+    "title": "What Is CRM Software? Features, Benefits and How It Works",
+    "slug": "what-is-crm-software-features-benefits-and-how-it-works-5",
+    "category": "CRM Fundamentals"
   }
 ]

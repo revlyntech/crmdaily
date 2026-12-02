@@ -1,10 +1,5 @@
 [
   {
-    "title": "Rox AI Sales Tool Review: Can It Challenge Salesforce?",
-    "slug": "rox-ai-sales-tool-review-can-it-challenge-salesforce",
-    "category": "Tool Reviews"
-  },
-  {
     "title": "What Is Lead Scoring? How CRM Teams Prioritize the Right Leads",
     "slug": "what-is-lead-scoring-how-crm-teams-prioritize-the-right-leads-4",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "What Is CRM Software? Features, Benefits and How It Works",
     "slug": "what-is-crm-software-features-benefits-and-how-it-works-5",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "What Is MEDDIC and Why Does It Matter for Sales Teams?",
+    "slug": "what-is-meddic-and-why-does-it-matter-for-sales-teams",
+    "category": "Explainer"
   }
 ]

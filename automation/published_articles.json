@@ -1,10 +1,5 @@
 [
   {
-    "title": "Why the Sales Tech Stack Is Being Rebuilt From Scratch",
-    "slug": "why-the-sales-tech-stack-is-being-rebuilt-from-scratch",
-    "category": "Sales Tech"
-  },
-  {
     "title": "Best CRM for Real Estate Teams in 2026",
     "slug": "best-crm-for-real-estate-teams-in-2026-3",
     "category": "Best Tools"
@@ -297,6 +292,11 @@
   {
     "title": "What Is an Account in CRM? Companies, Contacts and Account Hierarchy Explained",
     "slug": "what-is-an-account-in-crm-companies-contacts-and-account-hierarchy-explained-2",
+    "category": "CRM Fundamentals"
+  },
+  {
+    "title": "What Is a Lead in CRM? From First Click to Closed Deal",
+    "slug": "what-is-a-lead-in-crm-from-first-click-to-closed-deal",
     "category": "CRM Fundamentals"
   }
 ]

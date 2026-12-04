@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is CRM Automation? 15 Processes to Automate",
-    "slug": "what-is-crm-automation-15-processes-to-automate",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "Why the Sales Tech Stack Is Being Rebuilt From Scratch",
     "slug": "why-the-sales-tech-stack-is-being-rebuilt-from-scratch",
     "category": "Sales Tech"
@@ -298,5 +293,10 @@
     "title": "Why RevOps Teams Are Rebuilding Their GTM Stack in 2026",
     "slug": "why-revops-teams-are-rebuilding-their-gtm-stack-in-2026",
     "category": "RevOps Intelligence"
+  },
+  {
+    "title": "What Is an Account in CRM? Companies, Contacts and Account Hierarchy Explained",
+    "slug": "what-is-an-account-in-crm-companies-contacts-and-account-hierarchy-explained-2",
+    "category": "CRM Fundamentals"
   }
 ]

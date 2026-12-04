@@ -1,1 +1,12 @@
-{"date": "2026-12-03", "articles": [], "sent": true}
+{
+  "date": "2026-12-04",
+  "articles": [
+    {
+      "title": "What Is an Account in CRM? Companies, Contacts and Account Hierarchy Explained",
+      "excerpt": "New to CRM software? Learn what an account actually is, why it's the backbone of your customer data, and how account hierarchy works in practice.",
+      "slug": "what-is-an-account-in-crm-companies-contacts-and-account-hierarchy-explained-2",
+      "category": "CRM Fundamentals",
+      "featured_image_url": "https://images.pexels.com/photos/15141493/pexels-photo-15141493.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  ]
+}

@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is a CRM Workflow? Triggers, Actions and Automation Explained",
-    "slug": "what-is-a-crm-workflow-triggers-actions-and-automation-explained-4",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "CRM Data Management: How to Keep Your Customer Data Clean",
     "slug": "crm-data-management-how-to-keep-your-customer-data-clean-2",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "How to Reduce Churn Rate for SaaS Teams: A Real Framework",
     "slug": "how-to-reduce-churn-rate-for-saas-teams-a-real-framework-2",
     "category": "Deep Guide"
+  },
+  {
+    "title": "How the Sales Tech Stack Is Being Rebuilt Around AI Agents",
+    "slug": "how-the-sales-tech-stack-is-being-rebuilt-around-ai-agents",
+    "category": "Sales Tech"
   }
 ]

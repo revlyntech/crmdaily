@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Tesla's Cybertruck Exit Tells CRM Teams About Product Bets",
-    "slug": "what-teslas-cybertruck-exit-tells-crm-teams-about-product-bets",
-    "category": "CRM News"
-  },
-  {
     "title": "Nimble vs Zoho CRM: Best Pick for Solopreneurs and Small Teams",
     "slug": "nimble-vs-zoho-crm-best-pick-for-solopreneurs-and-small-teams",
     "category": "Tool Comparison"
@@ -298,5 +293,10 @@
     "title": "Can AI Actually Prove Its Value in Your Sales Stack?",
     "slug": "can-ai-actually-prove-its-value-in-your-sales-stack",
     "category": "AI in Sales"
+  },
+  {
+    "title": "How CRM Complexity Is Reshaping the SDR Workflow in 2026",
+    "slug": "how-crm-complexity-is-reshaping-the-sdr-workflow-in-2026",
+    "category": "CRM News"
   }
 ]

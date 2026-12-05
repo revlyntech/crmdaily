@@ -1,1 +1,12 @@
-{"date": "2026-12-04", "articles": [], "sent": true}
+{
+  "date": "2026-12-05",
+  "articles": [
+    {
+      "title": "What Is an Opportunity in CRM? A Complete Guide",
+      "excerpt": "New to CRM software? Learn what a sales opportunity actually is, why it matters, and how to use it day to day with a real-world example.",
+      "slug": "what-is-an-opportunity-in-crm-a-complete-guide-3",
+      "category": "CRM Fundamentals",
+      "featured_image_url": "https://images.pexels.com/photos/7876671/pexels-photo-7876671.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  ]
+}

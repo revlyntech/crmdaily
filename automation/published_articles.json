@@ -1,10 +1,5 @@
 [
   {
-    "title": "Why Your Sales Forecast Is Built on Opinion, Not Data",
-    "slug": "why-your-sales-forecast-is-built-on-opinion-not-data",
-    "category": "AI in Sales"
-  },
-  {
     "title": "CRM Data Hygiene: 15 Problems That Destroy CRM Data Quality",
     "slug": "crm-data-hygiene-15-problems-that-destroy-crm-data-quality-3",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "What Is an Opportunity in CRM? A Complete Guide",
     "slug": "what-is-an-opportunity-in-crm-a-complete-guide-3",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "Best CRM for Enterprise Sales Teams in 2026",
+    "slug": "best-crm-for-enterprise-sales-teams-in-2026-3",
+    "category": "Best Tools"
   }
 ]

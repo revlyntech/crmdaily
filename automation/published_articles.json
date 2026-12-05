@@ -1,10 +1,5 @@
 [
   {
-    "title": "CRM Data Hygiene: 15 Problems That Destroy CRM Data Quality",
-    "slug": "crm-data-hygiene-15-problems-that-destroy-crm-data-quality-3",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "What Tesla's Cybertruck Exit Tells CRM Teams About Product Bets",
     "slug": "what-teslas-cybertruck-exit-tells-crm-teams-about-product-bets",
     "category": "CRM News"
@@ -298,5 +293,10 @@
     "title": "Best CRM for Enterprise Sales Teams in 2026",
     "slug": "best-crm-for-enterprise-sales-teams-in-2026-3",
     "category": "Best Tools"
+  },
+  {
+    "title": "Can AI Actually Prove Its Value in Your Sales Stack?",
+    "slug": "can-ai-actually-prove-its-value-in-your-sales-stack",
+    "category": "AI in Sales"
   }
 ]

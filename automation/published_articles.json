@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is CRM Integration? How CRMs Connect With Your Tools",
-    "slug": "what-is-crm-integration-how-crms-connect-with-your-tools-4",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "What Is a GTM Motion? Definition, Types, and Examples",
     "slug": "what-is-a-gtm-motion-definition-types-and-examples",
     "category": "Explainer"
@@ -298,5 +293,10 @@
     "title": "What Is a CRM Pipeline? Stages, Deals and Pipeline Management Explained",
     "slug": "what-is-a-crm-pipeline-stages-deals-and-pipeline-management-explained-4",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "Close vs Pipedrive: Best CRM for Inside Sales Teams",
+    "slug": "close-vs-pipedrive-best-crm-for-inside-sales-teams",
+    "category": "Tool Comparison"
   }
 ]

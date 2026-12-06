@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is a GTM Motion? Definition, Types, and Examples",
-    "slug": "what-is-a-gtm-motion-definition-types-and-examples",
-    "category": "Explainer"
-  },
-  {
     "title": "How Clean CRM Data Builds a Stronger GTM Pipeline",
     "slug": "how-clean-crm-data-builds-a-stronger-gtm-pipeline",
     "category": "GTM Strategy"
@@ -298,5 +293,10 @@
     "title": "Close vs Pipedrive: Best CRM for Inside Sales Teams",
     "slug": "close-vs-pipedrive-best-crm-for-inside-sales-teams",
     "category": "Tool Comparison"
+  },
+  {
+    "title": "What Is Sales Velocity and Why Does It Matter?",
+    "slug": "what-is-sales-velocity-and-why-does-it-matter",
+    "category": "Explainer"
   }
 ]

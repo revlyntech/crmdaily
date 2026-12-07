@@ -1,10 +1,5 @@
 [
   {
-    "title": "DreamTeam's $53M Bet on AI-Native CRM Explained",
-    "slug": "dreamteams-53m-bet-on-ai-native-crm-explained",
-    "category": "CRM News"
-  },
-  {
     "title": "CRM Reporting Explained: Reports Every Sales Team Needs",
     "slug": "crm-reporting-explained-reports-every-sales-team-needs-3",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "CRM Pipeline Stages: How to Build the Right Sales Process",
     "slug": "crm-pipeline-stages-how-to-build-the-right-sales-process-5",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "How to Build a B2B Pipeline With AI-Powered Lead Tools",
+    "slug": "how-to-build-a-b2b-pipeline-with-ai-powered-lead-tools",
+    "category": "GTM Strategy"
   }
 ]

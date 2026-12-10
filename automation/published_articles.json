@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Salesforce's Layoffs Tell RevOps Teams About Efficiency",
-    "slug": "what-salesforces-layoffs-tell-revops-teams-about-efficiency",
-    "category": "RevOps Intelligence"
-  },
-  {
     "title": "How to Reduce Churn Rate for SaaS Teams: A Real Framework",
     "slug": "how-to-reduce-churn-rate-for-saas-teams-a-real-framework",
     "category": "Deep Guide"
@@ -298,5 +293,10 @@
     "title": "Salesforce Marketing Cloud Review: What RevOps Teams Need to Know",
     "slug": "salesforce-marketing-cloud-review-what-revops-teams-need-to-know",
     "category": "Tool Reviews"
+  },
+  {
+    "title": "Sales Funnel vs CRM Pipeline: What's the Difference?",
+    "slug": "sales-funnel-vs-crm-pipeline-whats-the-difference",
+    "category": "CRM Fundamentals"
   }
 ]

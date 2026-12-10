@@ -1,10 +1,5 @@
 [
   {
-    "title": "CRM Dashboards Explained: What Should Your Sales Dashboard Track?",
-    "slug": "crm-dashboards-explained-what-should-your-sales-dashboard-track-3",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "Why Your Sales Tech Stack Has a Hidden Security Problem",
     "slug": "why-your-sales-tech-stack-has-a-hidden-security-problem",
     "category": "Sales Tech"
@@ -298,5 +293,10 @@
     "title": "What Is Lead Scoring? How CRM Teams Prioritize the Right Leads",
     "slug": "what-is-lead-scoring-how-crm-teams-prioritize-the-right-leads-5",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "Why Your RevOps Engine Is Leaking Revenue Right Now",
+    "slug": "why-your-revops-engine-is-leaking-revenue-right-now",
+    "category": "RevOps Intelligence"
   }
 ]

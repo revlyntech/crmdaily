@@ -1,10 +1,5 @@
 [
   {
-    "title": "How to Reduce Churn Rate for SaaS Teams: A Real Framework",
-    "slug": "how-to-reduce-churn-rate-for-saas-teams-a-real-framework",
-    "category": "Deep Guide"
-  },
-  {
     "title": "CRM Dashboards Explained: What Should Your Sales Dashboard Track?",
     "slug": "crm-dashboards-explained-what-should-your-sales-dashboard-track-3",
     "category": "CRM Fundamentals"
@@ -297,6 +292,11 @@
   {
     "title": "Sales Funnel vs CRM Pipeline: What's the Difference?",
     "slug": "sales-funnel-vs-crm-pipeline-whats-the-difference",
+    "category": "CRM Fundamentals"
+  },
+  {
+    "title": "What Is Lead Scoring? How CRM Teams Prioritize the Right Leads",
+    "slug": "what-is-lead-scoring-how-crm-teams-prioritize-the-right-leads-5",
     "category": "CRM Fundamentals"
   }
 ]

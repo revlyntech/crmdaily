@@ -1,10 +1,5 @@
 [
   {
-    "title": "Why Your Sales Tech Stack Has a Hidden Security Problem",
-    "slug": "why-your-sales-tech-stack-has-a-hidden-security-problem",
-    "category": "Sales Tech"
-  },
-  {
     "title": "Best Sales Automation Tools for RevOps in 2026",
     "slug": "best-sales-automation-tools-for-revops-in-2026-3",
     "category": "Best Tools"
@@ -298,5 +293,10 @@
     "title": "Why Your RevOps Engine Is Leaking Revenue Right Now",
     "slug": "why-your-revops-engine-is-leaking-revenue-right-now",
     "category": "RevOps Intelligence"
+  },
+  {
+    "title": "What Is Lead Routing? How CRM Systems Assign Leads to Reps",
+    "slug": "what-is-lead-routing-how-crm-systems-assign-leads-to-reps-4",
+    "category": "CRM Fundamentals"
   }
 ]

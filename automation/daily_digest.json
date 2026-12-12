@@ -1,1 +1,12 @@
-{"date": "2026-12-11", "articles": [], "sent": true}
+{
+  "date": "2026-12-12",
+  "articles": [
+    {
+      "title": "What Is CRM Automation? 15 Processes Every Business Should Automate",
+      "excerpt": "CRM automation lets your software handle repetitive sales and marketing tasks so your team doesn't have to. Here are 15 processes worth automating first.",
+      "slug": "what-is-crm-automation-15-processes-every-business-should-automate-2",
+      "category": "CRM Fundamentals",
+      "featured_image_url": "https://images.pexels.com/photos/7439124/pexels-photo-7439124.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  ]
+}

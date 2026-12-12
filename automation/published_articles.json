@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is CRM Adoption? Why Employees Avoid CRMs and How to Fix It",
-    "slug": "what-is-crm-adoption-why-employees-avoid-crms-and-how-to-fix-it",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "How Agentic AI Is Rewiring B2B GTM Execution in 2026",
     "slug": "how-agentic-ai-is-rewiring-b2b-gtm-execution-in-2026",
     "category": "AI in Sales"
@@ -298,5 +293,10 @@
     "title": "Why Your AI Sales Tools Are Only as Good as Your CRM Data",
     "slug": "why-your-ai-sales-tools-are-only-as-good-as-your-crm-data",
     "category": "Sales Tech"
+  },
+  {
+    "title": "What Is CRM Automation? 15 Processes Every Business Should Automate",
+    "slug": "what-is-crm-automation-15-processes-every-business-should-automate-2",
+    "category": "CRM Fundamentals"
   }
 ]

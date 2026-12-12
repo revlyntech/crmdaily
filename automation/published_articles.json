@@ -1,10 +1,5 @@
 [
   {
-    "title": "How Agentic AI Is Rewiring B2B GTM Execution in 2026",
-    "slug": "how-agentic-ai-is-rewiring-b2b-gtm-execution-in-2026",
-    "category": "AI in Sales"
-  },
-  {
     "title": "What the CRM Platform Shakeout of 2026 Really Means",
     "slug": "what-the-crm-platform-shakeout-of-2026-really-means",
     "category": "CRM News"
@@ -297,6 +292,11 @@
   {
     "title": "What Is CRM Automation? 15 Processes Every Business Should Automate",
     "slug": "what-is-crm-automation-15-processes-every-business-should-automate-2",
+    "category": "CRM Fundamentals"
+  },
+  {
+    "title": "What Is a CRM Workflow? Triggers, Actions and Automation Explained",
+    "slug": "what-is-a-crm-workflow-triggers-actions-and-automation-explained-5",
     "category": "CRM Fundamentals"
   }
 ]

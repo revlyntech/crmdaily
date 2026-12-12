@@ -1,10 +1,5 @@
 [
   {
-    "title": "How to Choose a CRM: The Complete CRM Buying Guide",
-    "slug": "how-to-choose-a-crm-the-complete-crm-buying-guide",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "How to Implement a CRM: Step-by-Step Guide for Beginners",
     "slug": "how-to-implement-a-crm-step-by-step-guide-for-beginners-2",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "Best CRM for Startups in 2026: Honest Picks for Every Stage",
     "slug": "best-crm-for-startups-in-2026-honest-picks-for-every-stage",
     "category": "Best Tools"
+  },
+  {
+    "title": "Why Your Self-Updating CRM Needs Data Governance First",
+    "slug": "why-your-self-updating-crm-needs-data-governance-first",
+    "category": "AI in Sales"
   }
 ]

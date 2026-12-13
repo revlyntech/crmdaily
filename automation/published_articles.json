@@ -1,10 +1,5 @@
 [
   {
-    "title": "How to Implement a CRM: Step-by-Step Guide for Beginners",
-    "slug": "how-to-implement-a-crm-step-by-step-guide-for-beginners-2",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "Salesforce vs Pipedrive: Enterprise or SMB - Which Wins?",
     "slug": "salesforce-vs-pipedrive-enterprise-or-smb-which-wins",
     "category": "Tool Comparison"
@@ -298,5 +293,10 @@
     "title": "Why Your Self-Updating CRM Needs Data Governance First",
     "slug": "why-your-self-updating-crm-needs-data-governance-first",
     "category": "AI in Sales"
+  },
+  {
+    "title": "CRM Data Management: How to Keep Your Customer Data Clean",
+    "slug": "crm-data-management-how-to-keep-your-customer-data-clean-3",
+    "category": "CRM Fundamentals"
   }
 ]

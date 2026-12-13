@@ -1,1 +1,12 @@
-{"date": "2026-12-12", "articles": [], "sent": true}
+{
+  "date": "2026-12-13",
+  "articles": [
+    {
+      "title": "CRM Data Management: How to Keep Your Customer Data Clean",
+      "excerpt": "Dirty CRM data costs sales teams time, deals, and trust. Here's what clean data actually means and how to maintain it.",
+      "slug": "crm-data-management-how-to-keep-your-customer-data-clean-3",
+      "category": "CRM Fundamentals",
+      "featured_image_url": "https://images.pexels.com/photos/5717069/pexels-photo-5717069.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  ]
+}

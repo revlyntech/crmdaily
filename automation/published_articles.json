@@ -1,10 +1,5 @@
 [
   {
-    "title": "Salesforce vs Pipedrive: Enterprise or SMB - Which Wins?",
-    "slug": "salesforce-vs-pipedrive-enterprise-or-smb-which-wins",
-    "category": "Tool Comparison"
-  },
-  {
     "title": "CRM Migration Explained: Move to a New CRM Without Losing Data",
     "slug": "crm-migration-explained-move-to-a-new-crm-without-losing-data-2",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "CRM Data Management: How to Keep Your Customer Data Clean",
     "slug": "crm-data-management-how-to-keep-your-customer-data-clean-3",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "When AI Agents Put Their Money Where the Output Is",
+    "slug": "when-ai-agents-put-their-money-where-the-output-is",
+    "category": "CRM News"
   }
 ]

@@ -1,1 +1,12 @@
-{"date": "2026-12-13", "articles": [], "sent": true}
+{
+  "date": "2026-12-14",
+  "articles": [
+    {
+      "title": "CRM Data Hygiene: 15 Problems That Destroy CRM Data Quality",
+      "excerpt": "Bad CRM data costs more than most teams realize. Here are 15 specific data quality problems that silently wreck your sales and revenue operations.",
+      "slug": "crm-data-hygiene-15-problems-that-destroy-crm-data-quality-4",
+      "category": "CRM Fundamentals",
+      "featured_image_url": "https://images.pexels.com/photos/115655/pexels-photo-115655.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  ]
+}

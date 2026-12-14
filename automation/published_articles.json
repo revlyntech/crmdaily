@@ -1,10 +1,5 @@
 [
   {
-    "title": "CRM Migration Explained: Move to a New CRM Without Losing Data",
-    "slug": "crm-migration-explained-move-to-a-new-crm-without-losing-data-2",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "What Is a Sales Cycle and Why Does It Matter?",
     "slug": "what-is-a-sales-cycle-and-why-does-it-matter-2",
     "category": "Explainer"
@@ -298,5 +293,10 @@
     "title": "When AI Agents Put Their Money Where the Output Is",
     "slug": "when-ai-agents-put-their-money-where-the-output-is",
     "category": "CRM News"
+  },
+  {
+    "title": "CRM Data Hygiene: 15 Problems That Destroy CRM Data Quality",
+    "slug": "crm-data-hygiene-15-problems-that-destroy-crm-data-quality-4",
+    "category": "CRM Fundamentals"
   }
 ]

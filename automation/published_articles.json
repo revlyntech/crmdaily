@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is a Sales Cycle and Why Does It Matter?",
-    "slug": "what-is-a-sales-cycle-and-why-does-it-matter-2",
-    "category": "Explainer"
-  },
-  {
     "title": "CRM Customization vs Configuration: What Should You Actually Change?",
     "slug": "crm-customization-vs-configuration-what-should-you-actually-change",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "CRM Data Hygiene: 15 Problems That Destroy CRM Data Quality",
     "slug": "crm-data-hygiene-15-problems-that-destroy-crm-data-quality-4",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "Salesforce vs Freshsales: Which CRM Scales Better?",
+    "slug": "salesforce-vs-freshsales-which-crm-scales-better-2",
+    "category": "Tool Comparison"
   }
 ]

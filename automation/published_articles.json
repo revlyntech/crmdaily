@@ -1,10 +1,5 @@
 [
   {
-    "title": "CRM Customization vs Configuration: What Should You Actually Change?",
-    "slug": "crm-customization-vs-configuration-what-should-you-actually-change",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "CRM Best Practices: The Complete Guide to High-Performing CRMs",
     "slug": "crm-best-practices-the-complete-guide-to-high-performing-crms",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "Salesforce vs Freshsales: Which CRM Scales Better?",
     "slug": "salesforce-vs-freshsales-which-crm-scales-better-2",
     "category": "Tool Comparison"
+  },
+  {
+    "title": "What Is CRM Integration? How CRMs Connect With Your Tools",
+    "slug": "what-is-crm-integration-how-crms-connect-with-your-tools-5",
+    "category": "CRM Fundamentals"
   }
 ]

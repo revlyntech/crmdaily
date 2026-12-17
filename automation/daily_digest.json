@@ -1,1 +1,12 @@
-{"date": "2026-12-16", "articles": [], "sent": true}
+{
+  "date": "2026-12-17",
+  "articles": [
+    {
+      "title": "CRM Dashboards Explained: What Should Your Sales Dashboard Track?",
+      "excerpt": "New to CRM software? A sales dashboard shows you exactly where your deals, reps, and revenue stand - right now. Here's what to track and why it matters.",
+      "slug": "crm-dashboards-explained-what-should-your-sales-dashboard-track-4",
+      "category": "CRM Fundamentals",
+      "featured_image_url": "https://images.pexels.com/photos/34803994/pexels-photo-34803994.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  ]
+}

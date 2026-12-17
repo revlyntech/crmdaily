@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is Win Rate and Why It Matters for Sales Teams",
-    "slug": "what-is-win-rate-and-why-it-matters-for-sales-teams",
-    "category": "Explainer"
-  },
-  {
     "title": "HubSpot CRM Review 2026: Is It Right for RevOps Teams?",
     "slug": "hubspot-crm-review-2026-is-it-right-for-revops-teams",
     "category": "Tool Reviews"
@@ -298,5 +293,10 @@
     "title": "HubSpot vs Salesforce: Best CRM for B2B Sales Teams",
     "slug": "hubspot-vs-salesforce-best-crm-for-b2b-sales-teams-2",
     "category": "Tool Comparison"
+  },
+  {
+    "title": "CRM Dashboards Explained: What Should Your Sales Dashboard Track?",
+    "slug": "crm-dashboards-explained-what-should-your-sales-dashboard-track-4",
+    "category": "CRM Fundamentals"
   }
 ]

@@ -1,10 +1,5 @@
 [
   {
-    "title": "How AI Leadership Is Redefining RevOps Metrics in 2026",
-    "slug": "how-ai-leadership-is-redefining-revops-metrics-in-2026",
-    "category": "RevOps Intelligence"
-  },
-  {
     "title": "How to Build a RevOps Function from Scratch",
     "slug": "how-to-build-a-revops-function-from-scratch-2",
     "category": "Deep Guide"
@@ -297,6 +292,11 @@
   {
     "title": "CRM Metrics and KPIs: 25 Numbers Every Revenue Team Should Track",
     "slug": "crm-metrics-and-kpis-25-numbers-every-revenue-team-should-track-5",
+    "category": "CRM Fundamentals"
+  },
+  {
+    "title": "What Is CRM Adoption? Why Employees Stop Using CRMs and How to Fix It",
+    "slug": "what-is-crm-adoption-why-employees-stop-using-crms-and-how-to-fix-it-2",
     "category": "CRM Fundamentals"
   }
 ]

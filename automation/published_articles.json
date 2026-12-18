@@ -1,10 +1,5 @@
 [
   {
-    "title": "How Does a CRM Work? The Complete CRM Workflow Explained",
-    "slug": "how-does-a-crm-work-the-complete-crm-workflow-explained-5",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "How AI Leadership Is Redefining RevOps Metrics in 2026",
     "slug": "how-ai-leadership-is-redefining-revops-metrics-in-2026",
     "category": "RevOps Intelligence"
@@ -298,5 +293,10 @@
     "title": "What Is a Sales Qualified Lead? Definition and Examples",
     "slug": "what-is-a-sales-qualified-lead-definition-and-examples",
     "category": "Explainer"
+  },
+  {
+    "title": "CRM Metrics and KPIs: 25 Numbers Every Revenue Team Should Track",
+    "slug": "crm-metrics-and-kpis-25-numbers-every-revenue-team-should-track-5",
+    "category": "CRM Fundamentals"
   }
 ]

@@ -1,10 +1,5 @@
 [
   {
-    "title": "How to Build a Sales Tech Stack That Actually Performs",
-    "slug": "how-to-build-a-sales-tech-stack-that-actually-performs",
-    "category": "Sales Tech"
-  },
-  {
     "title": "Best Pipeline Management Tools in 2026",
     "slug": "best-pipeline-management-tools-in-2026-3",
     "category": "Best Tools"
@@ -297,6 +292,11 @@
   {
     "title": "How to Choose a CRM: The Complete Buying Guide for Businesses",
     "slug": "how-to-choose-a-crm-the-complete-buying-guide-for-businesses-2",
+    "category": "CRM Fundamentals"
+  },
+  {
+    "title": "How to Implement a CRM: Step-by-Step CRM Implementation Guide",
+    "slug": "how-to-implement-a-crm-step-by-step-crm-implementation-guide-3",
     "category": "CRM Fundamentals"
   }
 ]

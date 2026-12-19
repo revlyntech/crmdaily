@@ -1,19 +1,12 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "articles": [
     {
-      "title": "CRM Metrics and KPIs: 25 Numbers Every Revenue Team Should Track",
-      "excerpt": "New to CRM software? These 25 metrics tell you exactly what's working, what's not, and where your revenue team should focus next.",
-      "slug": "crm-metrics-and-kpis-25-numbers-every-revenue-team-should-track-5",
+      "title": "How to Choose a CRM: The Complete Buying Guide for Businesses",
+      "excerpt": "New to CRM software? This plain-English guide explains what CRM is, why it matters, and exactly how to pick the right one for your business.",
+      "slug": "how-to-choose-a-crm-the-complete-buying-guide-for-businesses-2",
       "category": "CRM Fundamentals",
-      "featured_image_url": "https://images.pexels.com/photos/18485362/pexels-photo-18485362.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-    },
-    {
-      "title": "What Is CRM Adoption? Why Employees Stop Using CRMs and How to Fix It",
-      "excerpt": "CRM adoption is the rate at which employees actually use a CRM system day to day. Low adoption quietly kills revenue data. Here's why it happens and what to do.",
-      "slug": "what-is-crm-adoption-why-employees-stop-using-crms-and-how-to-fix-it-2",
-      "category": "CRM Fundamentals",
-      "featured_image_url": "https://images.pexels.com/photos/7793927/pexels-photo-7793927.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      "featured_image_url": "https://images.pexels.com/photos/5313174/pexels-photo-5313174.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
     }
   ]
 }

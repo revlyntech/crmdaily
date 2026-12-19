@@ -1,10 +1,5 @@
 [
   {
-    "title": "How to Build a RevOps Function from Scratch",
-    "slug": "how-to-build-a-revops-function-from-scratch-2",
-    "category": "Deep Guide"
-  },
-  {
     "title": "How to Build a Sales Tech Stack That Actually Performs",
     "slug": "how-to-build-a-sales-tech-stack-that-actually-performs",
     "category": "Sales Tech"
@@ -297,6 +292,11 @@
   {
     "title": "What Is CRM Adoption? Why Employees Stop Using CRMs and How to Fix It",
     "slug": "what-is-crm-adoption-why-employees-stop-using-crms-and-how-to-fix-it-2",
+    "category": "CRM Fundamentals"
+  },
+  {
+    "title": "How to Choose a CRM: The Complete Buying Guide for Businesses",
+    "slug": "how-to-choose-a-crm-the-complete-buying-guide-for-businesses-2",
     "category": "CRM Fundamentals"
   }
 ]

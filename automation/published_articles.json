@@ -1,10 +1,5 @@
 [
   {
-    "title": "Insightly vs HubSpot: Best CRM for Project-Based Sales Teams",
-    "slug": "insightly-vs-hubspot-best-crm-for-project-based-sales-teams-2",
-    "category": "Tool Comparison"
-  },
-  {
     "title": "What Is Churn Rate and Why Should You Care?",
     "slug": "what-is-churn-rate-and-why-should-you-care-2",
     "category": "Explainer"
@@ -298,5 +293,10 @@
     "title": "How to Forecast Sales Accurately in 2026",
     "slug": "how-to-forecast-sales-accurately-in-2026-3",
     "category": "Deep Guide"
+  },
+  {
+    "title": "How the Sales Tech Stack Is Changing Without Adding Headcount",
+    "slug": "how-the-sales-tech-stack-is-changing-without-adding-headcount",
+    "category": "Sales Tech"
   }
 ]

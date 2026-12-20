@@ -1,10 +1,5 @@
 [
   {
-    "title": "How AI Agents Are Rewriting B2B Lead Generation in 2026",
-    "slug": "how-ai-agents-are-rewriting-b2b-lead-generation-in-2026",
-    "category": "AI in Sales"
-  },
-  {
     "title": "Why B2B Podcasts Are Winning Where Search Can't Reach",
     "slug": "why-b2b-podcasts-are-winning-where-search-cant-reach",
     "category": "CRM News"
@@ -298,5 +293,10 @@
     "title": "Only 8.6% of B2B Apps Are Worth Buying - What RevOps Should Do",
     "slug": "only-8-6-of-b2b-apps-are-worth-buying-what-revops-should-do",
     "category": "RevOps Intelligence"
+  },
+  {
+    "title": "CRM Migration Explained: Move to a New CRM Without Losing Data",
+    "slug": "crm-migration-explained-move-to-a-new-crm-without-losing-data-3",
+    "category": "CRM Fundamentals"
   }
 ]

@@ -1,10 +1,5 @@
 [
   {
-    "title": "Why B2B Podcasts Are Winning Where Search Can't Reach",
-    "slug": "why-b2b-podcasts-are-winning-where-search-cant-reach",
-    "category": "CRM News"
-  },
-  {
     "title": "Insightly vs HubSpot: Best CRM for Project-Based Sales Teams",
     "slug": "insightly-vs-hubspot-best-crm-for-project-based-sales-teams-2",
     "category": "Tool Comparison"
@@ -298,5 +293,10 @@
     "title": "CRM Migration Explained: Move to a New CRM Without Losing Data",
     "slug": "crm-migration-explained-move-to-a-new-crm-without-losing-data-3",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "How to Forecast Sales Accurately in 2026",
+    "slug": "how-to-forecast-sales-accurately-in-2026-3",
+    "category": "Deep Guide"
   }
 ]

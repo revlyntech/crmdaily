@@ -1,12 +1,1 @@
-{
-  "date": "2026-12-20",
-  "articles": [
-    {
-      "title": "CRM Migration Explained: Move to a New CRM Without Losing Data",
-      "excerpt": "Switching CRMs doesn't have to mean lost contacts or broken pipelines. Here's what a CRM migration actually involves and how to do it right.",
-      "slug": "crm-migration-explained-move-to-a-new-crm-without-losing-data-3",
-      "category": "CRM Fundamentals",
-      "featured_image_url": "https://images.pexels.com/photos/39643894/pexels-photo-39643894.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-    }
-  ]
-}
+{"date": "2026-12-20", "articles": [], "sent": true}

@@ -1,10 +1,5 @@
 [
   {
-    "title": "How to Build a GTM Pipeline That Won't Leak Data or Deals",
-    "slug": "how-to-build-a-gtm-pipeline-that-wont-leak-data-or-deals",
-    "category": "GTM Strategy"
-  },
-  {
     "title": "What Are the Core Components of a CRM System?",
     "slug": "what-are-the-core-components-of-a-crm-system-5",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "Best Sales Automation Tools for RevOps in 2026",
     "slug": "best-sales-automation-tools-for-revops-in-2026-4",
     "category": "Best Tools"
+  },
+  {
+    "title": "How AI Is Rewriting ABM Personalization in 2027",
+    "slug": "how-ai-is-rewriting-abm-personalization-in-2027",
+    "category": "AI in Sales"
   }
 ]

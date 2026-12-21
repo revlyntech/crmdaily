@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Is Churn Rate and Why Should You Care?",
-    "slug": "what-is-churn-rate-and-why-should-you-care-2",
-    "category": "Explainer"
-  },
-  {
     "title": "Types of CRM: Operational, Analytical and Collaborative Explained",
     "slug": "types-of-crm-operational-analytical-and-collaborative-explained-2",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "How the Sales Tech Stack Is Changing Without Adding Headcount",
     "slug": "how-the-sales-tech-stack-is-changing-without-adding-headcount",
     "category": "Sales Tech"
+  },
+  {
+    "title": "CRM Customization vs Configuration: What Should You Actually Change?",
+    "slug": "crm-customization-vs-configuration-what-should-you-actually-change-2",
+    "category": "CRM Fundamentals"
   }
 ]

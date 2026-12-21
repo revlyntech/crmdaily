@@ -1,10 +1,5 @@
 [
   {
-    "title": "Types of CRM: Operational, Analytical and Collaborative Explained",
-    "slug": "types-of-crm-operational-analytical-and-collaborative-explained-2",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "How to Build a GTM Pipeline That Won't Leak Data or Deals",
     "slug": "how-to-build-a-gtm-pipeline-that-wont-leak-data-or-deals",
     "category": "GTM Strategy"
@@ -298,5 +293,10 @@
     "title": "CRM Customization vs Configuration: What Should You Actually Change?",
     "slug": "crm-customization-vs-configuration-what-should-you-actually-change-2",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "Best Sales Automation Tools for RevOps in 2026",
+    "slug": "best-sales-automation-tools-for-revops-in-2026-4",
+    "category": "Best Tools"
   }
 ]

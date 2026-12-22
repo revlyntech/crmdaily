@@ -1,10 +1,5 @@
 [
   {
-    "title": "What Are the Core Components of a CRM System?",
-    "slug": "what-are-the-core-components-of-a-crm-system-5",
-    "category": "CRM Fundamentals"
-  },
-  {
     "title": "What Defence Procurement Failures Teach CRM Teams",
     "slug": "what-defence-procurement-failures-teach-crm-teams",
     "category": "CRM News"
@@ -298,5 +293,10 @@
     "title": "How AI Is Rewriting ABM Personalization in 2027",
     "slug": "how-ai-is-rewriting-abm-personalization-in-2027",
     "category": "AI in Sales"
+  },
+  {
+    "title": "CRM Best Practices: Build a High-Performing CRM From Scratch",
+    "slug": "crm-best-practices-build-a-high-performing-crm-from-scratch-2",
+    "category": "CRM Fundamentals"
   }
 ]

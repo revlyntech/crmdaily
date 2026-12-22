@@ -1,1 +1,12 @@
-{"date": "2026-12-21", "articles": [], "sent": true}
+{
+  "date": "2026-12-22",
+  "articles": [
+    {
+      "title": "CRM Best Practices: Build a High-Performing CRM From Scratch",
+      "excerpt": "New to CRM software? This complete guide explains what CRM best practices are, why they matter, and how to put them into action from day one.",
+      "slug": "crm-best-practices-build-a-high-performing-crm-from-scratch-2",
+      "category": "CRM Fundamentals",
+      "featured_image_url": "https://images.pexels.com/photos/8192185/pexels-photo-8192185.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  ]
+}

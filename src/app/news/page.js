@@ -2,7 +2,8 @@ import { getPosts } from '../../lib/wordpress';
 import NewsClient from '../../views/News';
 import { Suspense } from 'react';
 
-export const revalidate = 300;
+// Rendered per request (page and filter come from the address); the data is cached.
+export const dynamic = 'force-dynamic';
 
 const BASE = 'https://www.crmdaily.co/news';
 
@@ -24,7 +25,6 @@ export async function generateMetadata({ searchParams }) {
 }
 
 export default async function NewsPage() {
-  let articles = [];
-  try { articles = await getPosts(1000); } catch (e) { articles = []; }
+  const articles = await getPosts(1000);
   return <Suspense fallback={null}><NewsClient prefetchedArticles={articles} /></Suspense>;
 }

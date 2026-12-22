@@ -1,5 +1,6 @@
 import { getPosts } from '../../lib/wordpress';
 import ToolsClient from '../../views/Tools';
+import { isToolArticle } from '../../lib/categories';
 import { Suspense } from 'react';
 
 export const revalidate = 0;
@@ -24,16 +25,8 @@ export const metadata = {
 };
 
 export default async function ToolsPage() {
-  let articles = [];
-  try {
-    // Was hardcoded to 100 - same bug already fixed on the homepage and
-    // /news. getPosts() now actually paginates through the full
-    // WordPress archive, so this can safely ask for everything.
-    articles = await getPosts(1000);
-    console.log('SSR tools: fetched', articles.length, 'articles');
-  } catch (e) {
-    console.error('SSR tools error:', e.message);
-    articles = [];
-  }
+  // Only tool articles are sent. This page used to carry the whole archive,
+  // which made it about 2.5 MB.
+  const articles = (await getPosts(1000)).filter(isToolArticle);
   return <Suspense fallback={null}><ToolsClient prefetchedArticles={articles} /></Suspense>;
 }

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { usePosts } from "../lib/usePosts";
-import { getTotalPostsCount } from "../lib/wordpress";
+import { getPostStats } from "../lib/postsClient";
 import { subscribeEmail } from "../utils/beehiiv";
 
 const topics = [
@@ -25,17 +25,10 @@ export default function Sidebar() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle");
   const router = useRouter();
-  const { articles, loading } = usePosts(100);
-  const [realTotal, setRealTotal] = React.useState(0);
-  React.useEffect(() => {
-    getTotalPostsCount().then(count => { if(count > 0) setRealTotal(count); });
-  }, []);
-
-  const totalArticles = realTotal > 0 ? realTotal : (articles ? articles.length : 0);
-  const uniqueCategories = articles ? [...new Set(articles.map(a => a.category))] : [];
-  const topicsCount = uniqueCategories.length;
-  const toolsCount = articles ? articles.filter(a => ["Tool Reviews","Tool Review","Tools","RevOps Intelligence","Sales Tech","AI in Sales","GTM Strategy"].includes(a.category)).length : 0;
-  const topCategoryNames = uniqueCategories.slice(0, 4).join(", ");
+  const { articles, loading } = usePosts(10);
+  const [stats, setStats] = useState(null);
+  React.useEffect(() => { getPostStats().then(setStats); }, []);
+  const topCategoryNames = stats ? stats.categories.slice(0, 4).join(", ") : "";
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -126,8 +119,8 @@ export default function Sidebar() {
           </div>
         </motion.div>
 
-        {/* Live stats */}
-        <motion.div initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} transition={{delay:0.5}}
+        {/* Live stats: hidden until the real numbers arrive */}
+        {stats && stats.total > 0 && <motion.div initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} transition={{delay:0.5}}
           className="sidebar-stats"
           style={{ background:"#0F172A", padding:28 }}>
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:16 }}>
@@ -135,9 +128,9 @@ export default function Sidebar() {
             <span style={{ width:6, height:6, background:"#22C55E", borderRadius:"50%", boxShadow:"0 0 6px #22C55E" }} className="blink" />
           </div>
           {[
-            { label:"ARTICLES PUBLISHED", value:String(totalArticles || articles.length || 0), sub:"Live from CRM Daily" },
-            { label:"TOPICS COVERED",     value:String(topicsCount || 6),   sub:topCategoryNames||"CRM, GTM, AI, RevOps" },
-            { label:"TOOLS REVIEWED",     value:toolsCount > 0 ? String(toolsCount) : "...", sub:"Tool reviews & comparisons" },
+            { label:"ARTICLES PUBLISHED", value:String(stats.total), sub:"Live from CRM Daily" },
+            { label:"TOPICS COVERED",     value:String(stats.categories.length), sub:topCategoryNames||"CRM, GTM, AI, RevOps" },
+            { label:"TOOLS REVIEWED",     value:String(stats.tools), sub:"Tool reviews & comparisons" },
           ].map(s => (
             <div key={s.label} style={{ marginBottom:16, paddingBottom:16, borderBottom:"1px solid rgba(255,255,255,0.05)" }}>
               <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:4 }}>
@@ -147,7 +140,7 @@ export default function Sidebar() {
               <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:"rgba(242,237,228,0.25)", letterSpacing:"0.06em" }}>{s.sub}</span>
             </div>
           ))}
-        </motion.div>
+        </motion.div>}
 
       </aside>
     </>

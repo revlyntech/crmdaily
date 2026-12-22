@@ -1,7 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Terms of Service | CRM Daily',
+  title: 'Terms of Service',
+  alternates: { canonical: 'https://www.crmdaily.co/terms' },
   description: 'Terms of Service for CRM Daily - your daily CRM and GTM intelligence publication. Read our terms before using the site.',
 };
 

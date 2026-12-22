@@ -32,6 +32,10 @@ const FAQS = [
     a: 'Two new articles every day, and there is a free email newsletter.',
   },
   {
+    q: 'Does CRM Daily use AI to write articles?',
+    a: 'Yes. Articles are produced with the help of AI. Check prices, features and plans on the vendor\'s own website before you buy.',
+  },
+  {
     q: 'Is CRM Daily free?',
     a: 'Yes. Everything on CRM Daily is free to read, and the newsletter is free.',
   },

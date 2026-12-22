@@ -18,7 +18,7 @@ export default function Guides({ prefetchedArticles = null }) {
     ? all.filter(a => a.category.toLowerCase() === categoryFilter.toLowerCase() || a.title.toLowerCase().includes(categoryFilter.toLowerCase()))
     : all.filter(a => GUIDE_CATEGORIES.includes(a.category.toLowerCase()));
   const pageTitle = categoryFilter ? categoryFilter : 'CRM & GTM Guides';
-  const pageDesc = categoryFilter ? `In-depth ${categoryFilter} guides from CRM Daily practitioners.` : 'In-depth CRM and GTM guides, RevOps playbooks, and how-to tutorials written by practitioners.';
+  const pageDesc = categoryFilter ? `In-depth ${categoryFilter} guides from CRM Daily.` : 'In-depth CRM and GTM guides, RevOps playbooks, and how-to tutorials written for practitioners.';
 
   return (
     <>

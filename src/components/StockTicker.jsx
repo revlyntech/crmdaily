@@ -20,12 +20,12 @@ export default function StockTicker() {
       script.innerHTML = JSON.stringify({
         symbols: [
           { proName: "NYSE:CRM",    title: "Salesforce" },
-          { proName: "NASDAQ:HUBS", title: "HubSpot" },
+          { proName: "NYSE:HUBS"  , title: "HubSpot" },
           { proName: "NASDAQ:MNDY", title: "Monday.com" },
           { proName: "NASDAQ:FRSH", title: "Freshworks" },
           { proName: "NASDAQ:MSFT", title: "Microsoft" },
           { proName: "NYSE:ORCL",   title: "Oracle" },
-          { proName: "NASDAQ:ZI",   title: "ZoomInfo" },
+          { proName: "NASDAQ:GTM",  title: "ZoomInfo" },
           { proName: "NASDAQ:DDOG", title: "Datadog" },
         ],
         showSymbolLogo: true,

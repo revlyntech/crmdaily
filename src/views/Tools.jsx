@@ -1,20 +1,20 @@
 ﻿'use client';
 import { motion } from "framer-motion";
+import { useSearchParams } from "next/navigation";
 
 import { usePosts } from "../lib/usePosts";
 import ArticleCard from "../components/ArticleCard";
 import Sidebar from "../components/Sidebar";
 import SEOMeta from "../components/SEOMeta";
 
-const TOOL_CATEGORIES = ['tool review', 'tools'];
-
 export default function Tools({ prefetchedArticles = null }) {
   
-  const categoryFilter = '';
+  const categoryFilter = useSearchParams().get('category') || '';
   const { articles: fetched, loading: fetchLoading } = usePosts(prefetchedArticles ? 0 : 100);
   const all = (prefetchedArticles != null && prefetchedArticles.length > 0) ? prefetchedArticles : fetched;
   const isLoading = (prefetchedArticles != null && prefetchedArticles.length > 0) ? false : fetchLoading;
-  const articles = all;
+  const wanted = categoryFilter.toLowerCase();
+  const articles = all.filter(a => !wanted || a.category.toLowerCase().includes(wanted) || a.title.toLowerCase().includes(wanted));
 
   const pageTitle = 'CRM Tools & Reviews';
   const pageDesc = 'Honest, unbiased CRM tool reviews and comparisons. HubSpot, Salesforce, Pipedrive and more.';

@@ -1,7 +1,7 @@
 ﻿'use client';
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { getPostBySlug, getPosts } from "../../../lib/wordpress";
+import { getPosts } from "../../../lib/postsClient";
 import { subscribeEmail } from "../../../utils/beehiiv";
 import { SITE_URL, ORG_ID, SITE_ID } from "../../../lib/schema";
 
@@ -196,10 +196,9 @@ function SidebarTopics() {
 }
 
 // ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
-export default function ArticleClient({ initialArticle, slug, related, latest }) {
-  // If server pre-fetched the article, use it immediately (no flash)
-  const [article, setArticle] = useState(initialArticle ? {...initialArticle, title: initialArticle.title.replace(/\s*-?\s*category:?\s*$/i, '').trim()} : null);
-  const [loading, setLoading] = useState(!initialArticle);
+export default function ArticleClient({ initialArticle, related, latest }) {
+  // The server only renders this component once it has the article.
+  const article = {...initialArticle, title: initialArticle.title.replace(/\s*-?\s*category:?\s*$/i, '').trim()};
   const [subEmail, setSubEmail] = useState('');
   const [subStatus, setSubStatus] = useState('idle');
 
@@ -210,20 +209,6 @@ export default function ArticleClient({ initialArticle, slug, related, latest })
   const headings = useMemo(() => extractHeadings(content), [content]);
   const processedContent = useMemo(() => injectHeadingIds(content), [content]);
 
-  useEffect(() => {
-    // Only fetch client-side if server didn't provide the article
-    // (e.g. client-side navigation where initialArticle may be stale/null)
-    if (initialArticle) return;
-
-    setLoading(true);
-    getPostBySlug(slug).then(a => {
-      setArticle(a);
-      setLoading(false);
-    }).catch(() => setLoading(false));
-
-    window.scrollTo(0, 0);
-  }, [slug, initialArticle]);
-
   async function handleFooterSub(e) {
     e.preventDefault();
     if (!subEmail) return;
@@ -232,26 +217,6 @@ export default function ArticleClient({ initialArticle, slug, related, latest })
     setSubStatus(r.success ? 'success' : 'error');
     if (r.success) setSubEmail('');
   }
-
-  if (loading) return (
-    <>
-      <ProgressBar />
-      <div style={{ minHeight:'60vh', display:'flex', alignItems:'center', justifyContent:'center', background:'#FAFBFC' }}>
-        <span style={{ fontFamily:"'Space Mono',monospace", fontSize:10, color:'#E85D3A', letterSpacing:'0.15em' }}>LOADING...</span>
-      </div>
-    </>
-  );
-
-  if (!article) return (
-    <>
-      <ProgressBar />
-      <div style={{ maxWidth:640, margin:'80px auto', padding:'0 32px', textAlign:'center' }}>
-        <span style={{ fontFamily:"'Space Mono',monospace", fontSize:10, color:'#E85D3A', letterSpacing:'0.15em' }}>404</span>
-        <h1 style={{ fontFamily:"'DM Serif Display',serif", fontSize:40, color:'#0F172A', margin:'16px 0' }}>Article not found</h1>
-        <Link href="/" style={{ fontFamily:"'Space Mono',monospace", fontSize:10, color:'#0F172A', fontWeight:700, letterSpacing:'0.1em' }}>← RETURN HOME</Link>
-      </div>
-    </>
-  );
 
   const wordCount = article.content ? article.content.replace(/<[^>]+>/g, '').split(/\s+/).length : 0;
   const readTime = Math.max(1, Math.ceil(wordCount / 220));

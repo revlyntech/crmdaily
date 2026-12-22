@@ -31,7 +31,7 @@ export default function Navbar() {
     color: active ? "#E85D3A" : "#0F172A",
     fontSize: 11, fontFamily: "'Space Mono',monospace", fontWeight: 700,
     letterSpacing: "0.1em", textTransform: "uppercase",
-    padding: "0 18px", opacity: active ? 1 : 0.65,
+    padding: "0 clamp(7px, 1.1vw, 18px)", whiteSpace: "nowrap", opacity: active ? 1 : 0.65,
     transition: "all 0.2s", textDecoration: "none",
     height: 68, display: "flex", alignItems: "center",
   });
@@ -59,7 +59,7 @@ export default function Navbar() {
           font-family: 'Space Mono',monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
           color: #E85D3A; text-decoration: none;
         }
-        @media (max-width: 768px) {
+        @media (max-width: 1100px) {
           .nav-desktop { display: none !important; }
           .nav-hamburger { display: flex !important; }
           .nav-header-inner { padding: 0 16px !important; }
@@ -135,7 +135,7 @@ export default function Navbar() {
               Contact
             </Link>
             <Link href="/newsletter"
-              style={{ marginLeft:16, background:"#E85D3A", color:"#fff", padding:"0 22px", height:42, display:"flex", alignItems:"center", fontFamily:"'Space Mono',monospace", fontSize:10, fontWeight:700, letterSpacing:"0.1em", textTransform:"uppercase", transition:"background 0.2s", textDecoration:"none" }}
+              style={{ marginLeft:12, whiteSpace:"nowrap", flexShrink:0, background:"#E85D3A", color:"#fff", padding:"0 18px", height:42, display:"flex", alignItems:"center", fontFamily:"'Space Mono',monospace", fontSize:10, fontWeight:700, letterSpacing:"0.1em", textTransform:"uppercase", transition:"background 0.2s", textDecoration:"none" }}
               onMouseEnter={e => e.currentTarget.style.background="#0F172A"}
               onMouseLeave={e => e.currentTarget.style.background="#E85D3A"}>
               SUBSCRIBE FREE

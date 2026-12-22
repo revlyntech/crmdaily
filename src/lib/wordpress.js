@@ -1,24 +1,20 @@
-const WP_GRAPHQL_URL = typeof window === 'undefined'
-  ? 'https://cms.crmdaily.co/graphql'
-  : '/api/graphql';
+// Server-only access to WordPress. Browser components use postsClient.js.
+//
+// Two rules keep article pages from ever loading empty:
+//   1. Results are cached and shared, so visitors do not each hit WordPress.
+//   2. A WordPress failure THROWS. Only a real "no such post" answer returns
+//      null. Pages turn null into a 404 and a throw into a 5xx (or keep
+//      serving the last good copy), never into a blank page with status 200.
+import { unstable_cache } from 'next/cache';
+import redirects from '../data/articleRedirects.json';
 
-// In-memory cache (per serverless instance — resets on cold start, that's fine)
-const cache = {
-  posts: null,
-  fetchedAt: null,
-  TTL: 30 * 60 * 1000,
-};
+const WP_GRAPHQL_URL = process.env.WP_GRAPHQL_URL || 'https://cms.crmdaily.co/graphql';
 
-// Safety cap on how many posts getPosts() will ever fetch and cache in one
-// go. This isn't a display limit - it's just a ceiling so a runaway archive
-// can't make a single request loop forever. 1000 gives huge headroom over
-// current volume (2 articles/day) while still being a bounded, safe fetch.
-const MAX_FETCH = 1000;
+const REVALIDATE_SECONDS = 300;
+const MAX_FETCH = 2000;
 const PAGE_SIZE = 100;
-
-function isCacheValid() {
-  return cache.posts && cache.fetchedAt && (Date.now() - cache.fetchedAt < cache.TTL);
-}
+const MAX_ATTEMPTS = 4;
+const MAX_PARALLEL = 5;
 
 function getColor(categoryName) {
   const map = {
@@ -64,230 +60,125 @@ function transformPost(post) {
     dateModified: post.modified || post.date || null,
     category: categoryName,
     color: getColor(categoryName),
-    readTime: '3 min read',
     featuredImage: post.featuredImage?.node?.sourceUrl || null,
   };
 }
 
-async function fetchWithTimeout(url, options, timeout = 8000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeout);
+// At most MAX_PARALLEL requests at once from one server instance, so a crawler
+// opening many uncached articles together does not overload WordPress.
+let active = 0;
+const waiting = [];
+async function withSlot(fn) {
+  if (active >= MAX_PARALLEL) await new Promise((resolve) => waiting.push(resolve));
+  else active++;
   try {
-    const res = await fetch(url, { ...options, signal: controller.signal, cache: 'no-store' });
-    clearTimeout(timer);
-    return res;
-  } catch (err) {
-    clearTimeout(timer);
-    throw err;
+    return await fn();
+  } finally {
+    const next = waiting.shift();
+    if (next) next(); // hands this slot straight to the next request
+    else active--;
   }
 }
 
-// Fetches every published post from WordPress, following cursor-based
-// pagination (the same pattern getTotalPostsCount already used correctly)
-// instead of a single request capped at 100 by both this code and
-// WPGraphQL's own per-request limit. Stops early once either the archive
-// is exhausted or MAX_FETCH is hit, whichever comes first.
-async function fetchAllPosts() {
-  const allNodes = [];
-  let cursor = null;
-  let hasMore = true;
+async function requestOnce(query, variables) {
+  const res = await fetch(WP_GRAPHQL_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables }),
+    signal: AbortSignal.timeout(8000),
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`WordPress answered ${res.status}`);
+  const json = await res.json();
+  if (json.errors?.length || !json.data) {
+    throw new Error('WordPress GraphQL error: ' + (json.errors?.[0]?.message || 'no data'));
+  }
+  return json.data;
+}
 
-  while (hasMore && allNodes.length < MAX_FETCH) {
-    const afterClause = cursor ? `, after: "${cursor}"` : '';
-    const query = `
-      query GetPosts {
-        posts(first: ${PAGE_SIZE}, where: { status: PUBLISH }${afterClause}) {
-          nodes {
-            databaseId
-            slug
-            title
-            excerpt
-            date
-            modified
-            featuredImage { node { sourceUrl } }
-            categories { nodes { name } }
-          }
-          pageInfo { hasNextPage endCursor }
-        }
-      }
-    `;
-
-    const res = await fetchWithTimeout(WP_GRAPHQL_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
-    });
-
-    if (res.status === 429) {
-      console.warn('Rate limited while fetching posts, stopping pagination early');
-      break;
+async function wpQuery(query, variables = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await withSlot(() => requestOnce(query, variables));
+    } catch (err) {
+      if (attempt >= MAX_ATTEMPTS) throw err;
+      await new Promise((r) => setTimeout(r, 400 * 2 ** (attempt - 1)));
     }
-
-    const data = await res.json();
-    const nodes = data?.data?.posts?.nodes || [];
-    const pageInfo = data?.data?.posts?.pageInfo || {};
-
-    allNodes.push(...nodes);
-    hasMore = pageInfo.hasNextPage || false;
-    cursor = pageInfo.endCursor || null;
-    if (!hasMore || !cursor) break;
   }
-
-  return allNodes;
 }
 
+const LIST_QUERY = `
+  query GetPosts($first: Int!, $after: String) {
+    posts(first: $first, after: $after, where: { status: PUBLISH }) {
+      nodes {
+        databaseId
+        slug
+        title
+        excerpt
+        date
+        modified
+        featuredImage { node { sourceUrl } }
+        categories { nodes { name } }
+      }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+`;
+
+const POST_QUERY = `
+  query GetPostBySlug($slug: ID!) {
+    post(id: $slug, idType: SLUG) {
+      databaseId
+      slug
+      title
+      excerpt
+      content
+      date
+      modified
+      featuredImage { node { sourceUrl } }
+      categories { nodes { name } }
+    }
+  }
+`;
+
+// The whole archive, newest first. Repeats that redirect to another article
+// are left out, so they disappear from every list, the feed and the sitemap.
+const cachedPosts = unstable_cache(
+  async () => {
+    const nodes = [];
+    let after = null;
+    while (nodes.length < MAX_FETCH) {
+      const { posts } = await wpQuery(LIST_QUERY, { first: PAGE_SIZE, after });
+      nodes.push(...posts.nodes);
+      if (!posts.pageInfo.hasNextPage || !posts.pageInfo.endCursor) break;
+      after = posts.pageInfo.endCursor;
+    }
+    return nodes.filter((p) => !Object.hasOwn(redirects, p.slug)).map(transformPost);
+  },
+  ['wp-posts-v1', JSON.stringify(Object.keys(redirects).length)],
+  { revalidate: REVALIDATE_SECONDS, tags: ['posts'] }
+);
+
+const cachedPost = unstable_cache(
+  async (slug) => {
+    const { post } = await wpQuery(POST_QUERY, { slug });
+    return post ? transformPost(post) : null;
+  },
+  ['wp-post-v1'],
+  { revalidate: REVALIDATE_SECONDS, tags: ['posts'] }
+);
+
+// Requests that arrive together share one lookup instead of each fetching the
+// whole archive before the cache is filled.
+let postsLookup = null;
+
+// Throws if WordPress cannot be reached and nothing is cached.
 export async function getPosts(first = 100) {
-  if (isCacheValid()) return cache.posts.slice(0, first);
-
-  try {
-    const nodes = await fetchAllPosts();
-    const posts = nodes.map(transformPost);
-    cache.posts = posts;
-    cache.fetchedAt = Date.now();
-    return posts.slice(0, first);
-  } catch (err) {
-    console.error('WordPress fetch error:', err);
-    return cache.posts || [];
-  }
+  postsLookup ??= cachedPosts().finally(() => { postsLookup = null; });
+  return (await postsLookup).slice(0, first);
 }
 
-export async function getPostBySlug(slug, attempt = 1) {
-  if (isCacheValid()) {
-    const cached = cache.posts.find(p => p.slug === slug);
-    if (cached && cached.content) return cached;
-  }
-
-  const query = `
-    query GetPostBySlug {
-      post(id: "${slug}", idType: SLUG) {
-        databaseId
-        slug
-        title
-        excerpt
-        content
-        date
-        modified
-        featuredImage { node { sourceUrl } }
-        categories { nodes { name } }
-      }
-    }
-  `;
-
-  try {
-    const res = await fetchWithTimeout(WP_GRAPHQL_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
-    });
-    if (res.status === 429) {
-      // Was warning "retrying..." but never actually retrying - just
-      // waited once then gave up, returning null. That null bubbled up
-      // to the page as a generic fallback title/description, which is
-      // very likely why SEMrush found duplicate titles across many
-      // article pages during a crawl burst. Now genuinely retries with
-      // increasing backoff before giving up.
-      const MAX_ATTEMPTS = 3;
-      if (attempt >= MAX_ATTEMPTS) {
-        console.error(`Rate limited fetching post "${slug}" after ${attempt} attempts, giving up`);
-        return null;
-      }
-      const backoffMs = 1000 * attempt;
-      console.warn(`Rate limited fetching post "${slug}", retrying in ${backoffMs}ms (attempt ${attempt}/${MAX_ATTEMPTS})`);
-      await new Promise(r => setTimeout(r, backoffMs));
-      return getPostBySlug(slug, attempt + 1);
-    }
-    const data = await res.json();
-    if (data?.errors) {
-      console.error('GraphQL errors:', JSON.stringify(data.errors));
-      return null;
-    }
-    const post = data?.data?.post;
-    return post ? transformPost(post) : null;
-  } catch (err) {
-    console.error('WordPress post fetch error:', err);
-    return null;
-  }
-}
-
-export async function getPostById(id, attempt = 1) {
-  if (isNaN(id)) return getPostBySlug(id);
-
-  if (isCacheValid()) {
-    const cached = cache.posts.find(p => p.id === parseInt(id));
-    if (cached && cached.content) return cached;
-  }
-
-  const query = `
-    query GetPost {
-      post(id: "${id}", idType: DATABASE_ID) {
-        databaseId
-        slug
-        title
-        excerpt
-        content
-        date
-        modified
-        featuredImage { node { sourceUrl } }
-        categories { nodes { name } }
-      }
-    }
-  `;
-
-  try {
-    const res = await fetchWithTimeout(WP_GRAPHQL_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
-    });
-    if (res.status === 429) {
-      const MAX_ATTEMPTS = 3;
-      if (attempt >= MAX_ATTEMPTS) {
-        console.error(`Rate limited fetching post id "${id}" after ${attempt} attempts, giving up`);
-        return null;
-      }
-      const backoffMs = 1000 * attempt;
-      console.warn(`Rate limited fetching post id "${id}", retrying in ${backoffMs}ms (attempt ${attempt}/${MAX_ATTEMPTS})`);
-      await new Promise(r => setTimeout(r, backoffMs));
-      return getPostById(id, attempt + 1);
-    }
-    const data = await res.json();
-    const post = data?.data?.post;
-    return post ? transformPost(post) : null;
-  } catch (err) {
-    console.error('WordPress post fetch error:', err);
-    return null;
-  }
-}
-
-
-export async function getTotalPostsCount() {
-  try {
-    const BASE = typeof window === 'undefined' ? 'https://cms.crmdaily.co/graphql' : '/api/graphql';
-    let total = 0;
-    let hasMore = true;
-    let cursor = null;
-    let safetyLimit = 20; // max 20 pages x 100 = 2000 articles
-
-    while (hasMore && safetyLimit > 0) {
-      safetyLimit--;
-      const afterClause = cursor ? `, after: "${cursor}"` : '';
-      const query = `{ posts(first: 100, where: { status: PUBLISH }${afterClause}) { nodes { id } pageInfo { hasNextPage endCursor } } }`;
-      const res = await fetch(BASE, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query }),
-        cache: 'no-store'
-      });
-      const data = await res.json();
-      const nodes = data?.data?.posts?.nodes || [];
-      const pageInfo = data?.data?.posts?.pageInfo || {};
-      total += nodes.length;
-      hasMore = pageInfo.hasNextPage || false;
-      cursor = pageInfo.endCursor || null;
-      if (!hasMore || !cursor) break;
-    }
-    return total;
-  } catch {
-    return 0;
-  }
+// null means the post does not exist. Throws if WordPress cannot be reached.
+export async function getPostBySlug(slug) {
+  return cachedPost(slug);
 }

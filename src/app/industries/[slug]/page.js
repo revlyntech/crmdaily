@@ -1,5 +1,6 @@
 import { INDUSTRIES, getIndustry } from "@/data/industriesData";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import FAQAccordion from "@/components/industries/FAQAccordion";
 
 export function generateStaticParams() {
@@ -9,10 +10,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const industry = getIndustry(slug);
-  if (!industry) return { title: "Industry Not Found" };
+  if (!industry) notFound();
   return {
     title: `CRM for ${industry.name}`,
     description: industry.intro,
+    alternates: { canonical: `https://www.crmdaily.co/industries/${slug}` },
   };
 }
 
@@ -22,14 +24,7 @@ export default async function IndustryPage({ params }) {
   const { slug } = await params;
   const industry = getIndustry(slug);
 
-  if (!industry) {
-    return (
-      <div style={{ padding: "96px 32px", textAlign: "center", fontFamily: "'Inter',sans-serif" }}>
-        <h1 style={{ fontFamily: "'DM Serif Display',serif", fontSize: 32 }}>Industry not found</h1>
-        <Link href="/industries" style={{ color: ACCENT }}>← Back to all industries</Link>
-      </div>
-    );
-  }
+  if (!industry) notFound();
 
   const otherIndustries = INDUSTRIES.filter((i) => i.slug !== industry.slug).slice(0, 4);
 

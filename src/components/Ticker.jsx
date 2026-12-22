@@ -1,7 +1,7 @@
 ﻿'use client';
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { getPosts } from "../lib/wordpress";
+import { getPosts } from "../lib/postsClient";
 
 export default function Ticker() {
   const [items, setItems] = useState([]);
@@ -31,7 +31,7 @@ export default function Ticker() {
       <div style={{ display: "flex", alignItems: "center", gap: 0 }}>
         <div style={{ flexShrink: 0, padding: "0 20px 0 32px", display: "flex", alignItems: "center", gap: 8, borderRight: "1px solid rgba(255,255,255,0.08)" }}>
           <span style={{ width: 6, height: 6, background: "#22C55E", borderRadius: "50%", boxShadow: "0 0 6px #22C55E", flexShrink: 0 }} className="blink" />
-          <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 9, color: "#22C55E", letterSpacing: "0.15em", fontWeight: 700, whiteSpace: "nowrap" }}>BREAKING</span>
+          <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 9, color: "#22C55E", letterSpacing: "0.15em", fontWeight: 700, whiteSpace: "nowrap" }}>LATEST</span>
         </div>
         <div style={{ overflow: "hidden", flex: 1, paddingLeft: 20 }}
           onMouseEnter={e => { const el = e.currentTarget.querySelector(".ticker-scroll"); if (el) el.style.animationPlayState = "paused"; }}

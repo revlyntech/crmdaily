@@ -1,1 +1,19 @@
-{"date": "2026-10-27", "articles": [], "sent": true}
+{
+  "date": "2026-12-22",
+  "articles": [
+    {
+      "title": "CRM Best Practices: Build a High-Performing CRM From Scratch",
+      "excerpt": "New to CRM software? This complete guide explains what CRM best practices are, why they matter, and how to put them into action from day one.",
+      "slug": "crm-best-practices-build-a-high-performing-crm-from-scratch-2",
+      "category": "CRM Fundamentals",
+      "featured_image_url": "https://images.pexels.com/photos/8192185/pexels-photo-8192185.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    },
+    {
+      "title": "What Is CRM? A Complete Beginner's Guide to Customer Relationship Management",
+      "excerpt": "New to CRM software? This plain-English guide explains what CRM is, why it matters daily, and how it works in practice.",
+      "slug": "what-is-crm-a-complete-beginners-guide-to-customer-relationship-management-4",
+      "category": "CRM Fundamentals",
+      "featured_image_url": "https://images.pexels.com/photos/5453899/pexels-photo-5453899.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  ]
+}

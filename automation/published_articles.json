@@ -1,10 +1,5 @@
 [
   {
-    "title": "Monday CRM vs Pipedrive: Best for Visual Pipeline Teams",
-    "slug": "monday-crm-vs-pipedrive-best-for-visual-pipeline-teams",
-    "category": "Tool Comparison"
-  },
-  {
     "title": "What Is CRM Software? Features, Benefits and How It Works",
     "slug": "what-is-crm-software-features-benefits-and-how-it-works-5",
     "category": "CRM Fundamentals"
@@ -298,5 +293,10 @@
     "title": "What Is CRM? A Complete Beginner's Guide to Customer Relationship Management",
     "slug": "what-is-crm-a-complete-beginners-guide-to-customer-relationship-management-4",
     "category": "CRM Fundamentals"
+  },
+  {
+    "title": "5 CRM AI Shifts Every RevOps Team Must Track Now",
+    "slug": "5-crm-ai-shifts-every-revops-team-must-track-now",
+    "category": "CRM News"
   }
 ]

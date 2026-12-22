@@ -1,13 +1,14 @@
-﻿/** @type {import('next').NextConfig} */
+import { readFileSync } from 'node:fs';
+
+// Repeated articles and the one version of each that is kept.
+const articleRedirects = JSON.parse(
+  readFileSync(new URL('./src/data/articleRedirects.json', import.meta.url), 'utf8')
+);
+
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
     return [
-      {
-        source: '/article/:slug*',
-        headers: [
-          { key: 'Cache-Control', value: 'no-store, must-revalidate' },
-        ],
-      },
       {
         source: '/news',
         headers: [
@@ -32,6 +33,19 @@ const nextConfig = {
           { key: 'Vercel-CDN-Cache-Control', value: 'no-store' },
         ],
       },
+    ];
+  },
+  async redirects() {
+    return [
+      ...Object.entries(articleRedirects).map(([from, to]) => ({
+        source: `/article/${from}`,
+        destination: `/article/${to}`,
+        permanent: true,
+      })),
+      { source: '/glossary/glossary', destination: '/glossary', permanent: true },
+      { source: '/glossary/churn-rate', destination: '/glossary/churn', permanent: true },
+      { source: '/feed.xml', destination: '/feed', permanent: true },
+      { source: '/rss.xml', destination: '/feed', permanent: true },
     ];
   },
   async rewrites() {

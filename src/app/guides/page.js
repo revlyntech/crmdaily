@@ -2,7 +2,8 @@ import { getPosts } from '../../lib/wordpress';
 import GuidesClient from '../../views/Guides';
 import { Suspense } from 'react';
 
-export const revalidate = 300;
+// Rendered per request (filters come from the address); the data is cached.
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   // Was "CRM Guides | CRM Daily" - same doubled-title bug as /tools.
@@ -20,12 +21,6 @@ export const metadata = {
 };
 
 export default async function GuidesPage() {
-  let articles = [];
-  try {
-    // Was hardcoded to 100 - same bug already fixed elsewhere.
-    articles = await getPosts(1000);
-  } catch (e) {
-    articles = [];
-  }
+  const articles = await getPosts(1000);
   return <Suspense fallback={null}><GuidesClient prefetchedArticles={articles} /></Suspense>;
 }

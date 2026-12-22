@@ -91,13 +91,13 @@ export default function GlossaryPage() {
           {/* Left */}
           <div>
             <h1 className="ghero-title" style={{ fontFamily:"'DM Serif Display',serif", fontSize:96, fontWeight:700, lineHeight:0.95, color:'#0F172A', margin:'0 0 16px' }}>
-              The<br/>Glossary<span style={{ color:'#E85D3A' }}>.</span>
+              The{' '}<br/>Glossary<span style={{ color:'#E85D3A' }}>.</span>
             </h1>
             <p style={{ fontSize:17, lineHeight:1.7, color:'rgba(15,23,42,0.7)', maxWidth:480, marginBottom:32 }}>
               <strong>{GLOSSARY_TERMS.length} terms</strong> every CRM, RevOps and GTM operator should know. Written by the desk, updated weekly.
             </p>
             <div className="gstats-grid" style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:12, borderTop:'2px solid #0F172A', borderBottom:'2px solid #0F172A', padding:'20px 0' }}>
-              {[{l:'Terms',v:String(GLOSSARY_TERMS.length)},{l:'Categories',v:'6'},{l:'Letters',v:availableLetters.size+'/26'},{l:'Updated',v:'Jul 2026'}].map(s=>(
+              {[{l:'Terms',v:String(GLOSSARY_TERMS.length)},{l:'Categories',v:'6'},{l:'Letters',v:availableLetters.size+'/26'},{l:'Updated',v:'Dec 2026'}].map(s=>(
                 <div key={s.l}>
                   <div style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:'rgba(15,23,42,0.5)', letterSpacing:'0.2em', textTransform:'uppercase', marginBottom:4 }}>{s.l}</div>
                   <div style={{ fontFamily:"'DM Serif Display',serif", fontSize:28, fontWeight:700 }}>{s.v}</div>

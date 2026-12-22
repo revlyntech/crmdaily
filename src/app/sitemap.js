@@ -54,18 +54,15 @@ export default async function sitemap() {
   // Articles. getPosts() follows WordPress cursor pagination, so it returns
   // the full archive. The old direct query asked for 1000 in one request,
   // which WordPress GraphQL typically caps at 100.
-  let articlePages = [];
-  try {
-    const posts = await getPosts(1000);
-    articlePages = posts.map((post) => ({
-      url: "https://www.crmdaily.co/article/" + post.slug,
-      lastModified: new Date(post.dateModified || post.datePublished),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    }));
-  } catch (err) {
-    // If WordPress is unreachable, still serve every other page.
-  }
+  // If WordPress is unreachable this throws, so Google keeps its last good
+  // sitemap instead of reading one with every article missing.
+  const posts = await getPosts(1000);
+  const articlePages = posts.map((post) => ({
+    url: "https://www.crmdaily.co/article/" + post.slug,
+    lastModified: new Date(post.dateModified || post.datePublished),
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
 
   return [...staticPages, ...toolPages, ...industryPages, ...glossaryPages, ...articlePages];
 }

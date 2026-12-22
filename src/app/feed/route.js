@@ -1,14 +1,9 @@
 import { getPosts } from '../../lib/wordpress';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  let posts = [];
-  try {
-    posts = await getPosts(50);
-  } catch (e) {
-    posts = [];
-  }
+  const posts = await getPosts(50);
 
   const baseUrl = 'https://www.crmdaily.co';
   const now = new Date().toUTCString();

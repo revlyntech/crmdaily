@@ -1,24 +1,43 @@
-﻿'use client';
-import { use } from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getTerm, GLOSSARY_TERMS } from '../../../lib/glossary';
 
 
-export default function TermPage({ params }) {
-  const { slug } = use(params);
+const GLOSSARY_URL = 'https://www.crmdaily.co/glossary';
+
+export function generateStaticParams() {
+  return GLOSSARY_TERMS.map((t) => ({ slug: t.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const term = getTerm((await params).slug);
+  if (!term) notFound();
+  return {
+    title: `${term.term}: Definition and Meaning`,
+    description: term.short,
+    alternates: { canonical: `${GLOSSARY_URL}/${term.slug}` },
+  };
+}
+
+export default async function TermPage({ params }) {
+  const { slug } = await params;
   const term = getTerm(slug);
+  if (!term) notFound();
   const related = (term?.related || []).map(s => GLOSSARY_TERMS.find(t => t.slug === s)).filter(Boolean);
 
-  if (!term) return (
-    <div style={{ minHeight:'100vh', background:'#FAFBFC', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center' }}>
-      <div style={{ fontFamily:"'DM Serif Display',serif", fontSize:96, fontWeight:700, color:'rgba(232,93,58,0.2)' }}>404</div>
-      <h1 style={{ fontFamily:"'DM Serif Display',serif", fontSize:48, fontWeight:700, color:'#0F172A' }}>Term not found.</h1>
-      <Link href="/glossary" style={{ marginTop:32, border:'2px solid #0F172A', padding:'12px 24px', fontFamily:"'Space Mono',monospace", fontSize:11, fontWeight:700, textTransform:'uppercase', color:'#0F172A', textDecoration:'none' }}>Back to Glossary</Link>
-    </div>
-  );
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTerm',
+    name: term.term,
+    alternateName: term.aliases,
+    description: term.short,
+    url: `${GLOSSARY_URL}/${term.slug}`,
+    inDefinedTermSet: GLOSSARY_URL,
+  };
 
   return (
     <div style={{ minHeight:'100vh', background:'#FAFBFC', color:'#0F172A', fontFamily:"'Inter',sans-serif" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <style>{`.hover-ember:hover{color:#E85D3A!important}`}</style>
       <div style={{ background:'#0F172A', color:'#FAFBFC' }}>
         <div style={{ maxWidth:900, margin:'0 auto', padding:'12px 32px', display:'flex', justifyContent:'space-between' }}>

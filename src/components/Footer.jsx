@@ -47,7 +47,7 @@ export default function Footer() {
           </p>
           {done ? (
             <div style={{ fontFamily:"'Space Mono',monospace", color:"#fff", fontSize:12, letterSpacing:"0.1em", padding:"14px 28px", border:"1px solid rgba(255,255,255,0.4)", display:"inline-block" }}>
-              SUBSCRIBED SUCCESSFULLY ?
+              SUBSCRIBED SUCCESSFULLY ✓
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="footer-form">
@@ -75,7 +75,7 @@ export default function Footer() {
               Your daily source of CRM, GTM & RevOps intelligence. No vendor bias. No commissions. Just expert reporting.
             </p>
             <div style={{ marginTop:24, display:"flex", gap:12 }}>
-              {[{label:"LinkedIn",href:"https://www.linkedin.com/company/78777881/"},{label:"Facebook",href:"https://www.facebook.com/profile.php?id=61591584532423"},{label:"RSS",href:"/news"}].map(s => (
+              {[{label:"LinkedIn",href:"https://www.linkedin.com/company/78777881/"},{label:"Facebook",href:"https://www.facebook.com/profile.php?id=61591584532423"},{label:"RSS",href:"/feed"}].map(s => (
                 <a key={s.label} href={s.href} target="_blank" rel="noreferrer"
                   style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:"rgba(242,237,228,0.35)", letterSpacing:"0.08em", cursor:"pointer", transition:"color 0.2s", textDecoration:"none" }}
                   onMouseEnter={e => e.target.style.color="#E85D3A"}
@@ -87,7 +87,7 @@ export default function Footer() {
           {/* Navigate */}
           <div>
             <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:"#E85D3A", letterSpacing:"0.18em", display:"block", marginBottom:20 }}>NAVIGATE</span>
-            {[["Home","/"],["CRM News","/news"],["Guides","/guides"],["Tool Reviews","/tools"],["Industries","/industries"],["CRM Tools","/crm-tools"],["Newsletter","/newsletter"],["About","/about"],["Contact","/contact"]].map(([label,href]) => (
+            {[["Home","/"],["CRM News","/news"],["Guides","/guides"],["Tool Reviews","/tools"],["Industries","/industries"],["CRM Tools","/crm-tools"],["Glossary","/glossary"],["Newsletter","/newsletter"],["About","/about"],["Contact","/contact"]].map(([label,href]) => (
               <Link key={label} href={href}
                 style={{ display:"block", fontFamily:"'DM Serif Display',serif", fontSize:15, color:"rgba(242,237,228,0.6)", marginBottom:10, transition:"color 0.2s", textDecoration:"none" }}
                 onMouseEnter={e => e.target.style.color="#E85D3A"}

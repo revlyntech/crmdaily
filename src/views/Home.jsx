@@ -1,5 +1,4 @@
 'use client';
-﻿'use client';
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -75,8 +74,7 @@ export default function Home({ prefetchedArticles = null }) {
           <div style={{ maxWidth:1400, margin:"0 auto" }}>
             <div className="home-hero-grid">
 
-              <motion.div initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:0.8}}
-                className="home-hero-main">
+              <motion.div initial={false} className="home-hero-main">
                 <span style={{ fontFamily:"'Space Mono',monospace", fontSize:11, color:"#94A3B8", letterSpacing:"0.12em", marginBottom:16, display:"block" }}>LEAD STORY / {featured.date.toUpperCase()}</span>
                 <div style={{ marginBottom:16 }}><CategoryBadge label={featured.category} color={featured.color} /></div>
 
@@ -110,8 +108,7 @@ export default function Home({ prefetchedArticles = null }) {
                 </div>
               </motion.div>
 
-              <motion.div initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} transition={{duration:0.7,delay:0.15}}
-                className="home-hero-sidebar">
+              <motion.div initial={false} className="home-hero-sidebar">
                 <div style={{ marginBottom:28, paddingBottom:20, borderBottom:"1px solid rgba(0,0,0,0.07)" }}>
                   <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:"#E85D3A", letterSpacing:"0.18em", display:"block", marginBottom:12 }}>// WHAT WE COVER</span>
                   {["CRM & REVOPS DAILY NEWS","TOOL REVIEWS & COMPARISONS","GTM STRATEGY GUIDES"].map((item,i) => (
@@ -122,17 +119,17 @@ export default function Home({ prefetchedArticles = null }) {
                   ))}
                 </div>
                 <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:"#E85D3A", letterSpacing:"0.18em", display:"block", marginBottom:14 }}>// TOP STORIES</span>
-                {loading ? (
+                {loading && topStories.length === 0 ? (
                   <span style={{ fontFamily:"'Space Mono',monospace", fontSize:10, color:"#94A3B8" }}>Loading stories...</span>
                 ) : topStories.map((a,i) => (
-                  <motion.div key={a.id} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{delay:0.2+i*0.07}}
+                  <motion.div key={a.id} initial={false}
                     onClick={() => router.push(`/article/${a.slug}`)}
                     style={{ padding:"13px 0", borderBottom:"1px solid rgba(0,0,0,0.06)", cursor:"pointer", transition:"opacity 0.2s" }}
                     onMouseEnter={e => e.currentTarget.style.opacity="0.6"}
                     onMouseLeave={e => e.currentTarget.style.opacity="1"}>
                     <div style={{ marginBottom:6 }}><CategoryBadge label={a.category} color={a.color} /></div>
                     <h3 style={{ fontFamily:"'DM Serif Display',serif", fontSize:15, color:"#0F172A", lineHeight:1.35, marginBottom:6 }}>{a.title}</h3>
-                    <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:"#94A3B8", letterSpacing:"0.06em" }}>{a.date.toUpperCase()} · {a.readTime.toUpperCase()}</span>
+                    <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:"#94A3B8", letterSpacing:"0.06em" }}>{a.date.toUpperCase()}</span>
                   </motion.div>
                 ))}
               </motion.div>
@@ -162,7 +159,7 @@ export default function Home({ prefetchedArticles = null }) {
                 {[
                   { num:"01", title:"DAILY CRM & GTM NEWS", desc:"Fresh intelligence from HubSpot, Salesforce, Pipedrive, and the entire CRM ecosystem — every morning." },
                   { num:"02", title:"EXPERT TOOL REVIEWS", desc:"Honest, unbiased reviews of every major CRM tool. No vendor sponsorships. No commission incentives." },
-                  { num:"03", title:"GTM & REVOPS GUIDES", desc:"Actionable playbooks for scaling your go-to-market motion. Written by practitioners, not marketers." },
+                  { num:"03", title:"GTM & REVOPS GUIDES", desc:"Actionable playbooks for scaling your go-to-market motion. Written for practitioners, not marketers." },
                 ].map((item,i) => (
                   <div key={item.num} style={{ display:"flex", gap:24, padding:"22px 0", borderBottom:"1px solid rgba(255,255,255,0.05)" }}>
                     <span style={{ fontFamily:"'DM Serif Display',serif", fontSize:28, color:"#E85D3A", flexShrink:0, lineHeight:1, marginTop:4 }}>{item.num}</span>

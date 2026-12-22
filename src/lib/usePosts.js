@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
-import { getPosts } from './wordpress';
+import { getPosts } from './postsClient';
 import { articles as staticArticles } from '../data/articles';
 
 // ─── Main hook — shows static articles INSTANTLY

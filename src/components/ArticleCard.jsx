@@ -38,17 +38,12 @@ export default function ArticleCard({ article, index = 0 }) {
           worked once JavaScript had loaded. */}
       <Link href={`/article/${article.slug}`} className="article-card-link">
         <motion.article
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.3), ease: "easeOut" }}
+          initial={false}
           className="card-lift article-card">
 
           <div className="article-card-img">
             <img src={image} alt={article.title} loading="lazy" decoding="async" />
             <div style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 60%)" }} />
-            <div style={{ position:"absolute", bottom:12, right:12, background:"rgba(0,0,0,0.7)", padding:"3px 10px" }}>
-              <span style={{ fontFamily:"'Space Mono',monospace", fontSize:9, color:"#fff", letterSpacing:"0.1em" }}>{article.readTime.toUpperCase()}</span>
-            </div>
             <div style={{ position:"absolute", top:12, left:12 }}>
               <CategoryBadge label={article.category} color={article.color} />
             </div>

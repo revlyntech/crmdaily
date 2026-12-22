@@ -4,6 +4,9 @@ import os
 import re
 from datetime import datetime
 
+from dedupe import fetch_live_posts, find_duplicate, redirected_slugs, topic_is_covered
+from sources import MIN_SOURCES, link_sources, research
+
 TOPIC_IMAGES = {
     "CRM News": [
         "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80",
@@ -47,10 +50,8 @@ TOPIC_IMAGES = {
     ],
 }
 
-# CRM Fundamentals is forced every morning run (see generate_article) and
-# picked in exact sequential order (Day 1 -> Day 30, then repeats) rather
-# than randomly - see pick_sequential_topic. The other 13 categories below
-# still pick randomly and now only advance once/day (evening slot only).
+# The morning run tries CRM Fundamentals first. The evening run takes the next
+# category below. See choose_assignment.
 CATEGORY_ROTATION = [
     "CRM News",            # slot 1
     "Tool Comparison",     # slot 2
@@ -76,7 +77,7 @@ INTERNAL_PAGES = [
     { "url": "https://www.crmdaily.co/newsletter",             "label": "CRM Daily Newsletter" },
     { "url": "https://www.crmdaily.co/glossary",               "label": "CRM Glossary" },
     { "url": "https://www.crmdaily.co/glossary/arr",           "label": "Annual Recurring Revenue (ARR)" },
-    { "url": "https://www.crmdaily.co/glossary/churn-rate",    "label": "Churn Rate" },
+    { "url": "https://www.crmdaily.co/glossary/churn",    "label": "Churn Rate" },
     { "url": "https://www.crmdaily.co/glossary/forecast",      "label": "Sales Forecast" },
     { "url": "https://www.crmdaily.co/glossary/meddic",        "label": "MEDDIC" },
     { "url": "https://www.crmdaily.co/glossary/nrr",           "label": "Net Revenue Retention (NRR)" },
@@ -170,8 +171,9 @@ BEST_TOOLS_TOPICS = [
     ("Best Pipeline Management Tools in 2026", "pipeline management software", "pipeline tools"),
 ]
 
-# ── CRM Fundamentals topics ── forced every morning run, picked in this
-# EXACT order (Day 1 -> Day 30) via pick_sequential_topic, then repeats.
+# ── CRM Fundamentals topics ── tried first on every morning run, in this order.
+# A topic is used once. When every topic has a live article, the morning run
+# writes a news-based piece instead. Add new topics to the end of the list.
 CRM_FUNDAMENTALS_TOPICS = [
     ("What Is CRM? A Complete Beginner's Guide to Customer Relationship Management", "what is CRM beginner guide", "CRM basics"),
     ("How Does a CRM Work? The Complete CRM Workflow Explained", "how does a CRM work", "CRM workflow"),
@@ -203,6 +205,18 @@ CRM_FUNDAMENTALS_TOPICS = [
     ("CRM Migration Explained: How to Move From One CRM to Another Without Losing Data", "CRM migration guide", "Migration"),
     ("CRM Customization vs CRM Configuration: What Should You Actually Change?", "CRM customization vs configuration", "Configuration"),
     ("CRM Best Practices: The Complete Guide to Building a High-Performing CRM", "CRM best practices guide", "Master guide"),
+    ("CRM Permissions Explained: Roles, Teams and Field-Level Access", "CRM permissions roles", "Permissions"),
+    ("CRM Total Cost of Ownership: What You Pay Beyond the Licence", "CRM total cost of ownership", "Cost"),
+    ("What Is a Custom Object? When Your CRM Needs One", "CRM custom object", "Data model"),
+    ("How to Merge Duplicate Records Without Losing History", "merge duplicate CRM records", "Duplicates"),
+    ("CRM Sandbox Testing: How to Change a Live System Safely", "CRM sandbox testing", "Testing"),
+    ("Two-Way Email and Calendar Sync: How It Works and What to Exclude", "CRM email calendar sync", "Email sync"),
+    ("What Does a CRM Administrator Do? Tasks, Skills and Time Needed", "CRM administrator role", "Administration"),
+    ("CRM and GDPR: Consent, Retention and Deletion Requests", "CRM GDPR compliance", "Privacy"),
+    ("How to Write a CRM Requirements Document", "CRM requirements document", "Requirements"),
+    ("Territory Management Basics: Assigning Accounts Fairly", "sales territory management", "Territories"),
+    ("How to Run a Weekly Pipeline Review From Your CRM", "weekly pipeline review", "Pipeline review"),
+    ("Lost Deal Reasons: How to Record and Learn From Them", "lost deal reasons CRM", "Loss analysis"),
 ]
 
 import random
@@ -228,73 +242,54 @@ def save_used_topic(category, topic_name):
     with open(USED_TOPICS_LOG, "w") as f:
         json.dump(used, f)
 
-def pick_unused_topic(topics, category, name_fn):
-    """Random pick, excluding already-used - used by categories where
-    order doesn't matter (Tool Comparison, Explainer, Deep Guide, Best Tools)."""
-    used = get_used_topics()
-    used_for_cat = used.get(category, [])
-    unused = [t for t in topics if name_fn(t) not in used_for_cat]
+def pick_topic(topics, category, name_fn, posts, in_order=False):
+    """A topic with no live article yet, or None when all are covered. The list
+    never starts again: that is what used to republish the same articles."""
+    used = get_used_topics().get(category, [])
+    unused = [t for t in topics if name_fn(t) not in used and not topic_is_covered(name_fn(t), posts)]
     if not unused:
-        # All used - reset and start fresh
-        used[category] = []
-        with open(USED_TOPICS_LOG, "w") as f:
-            json.dump(used, f)
-        unused = topics
-    chosen = random.choice(unused)
-    save_used_topic(category, name_fn(chosen))
-    return chosen
+        print(f"   Every '{category}' topic already has an article")
+        return None
+    return unused[0] if in_order else random.choice(unused)
 
-def pick_sequential_topic(topics, category, name_fn):
-    """Picks topics IN LIST ORDER (Day 1 -> Day N), not randomly. Used for
-    CRM Fundamentals so the deliberately-sequenced curriculum publishes in
-    the intended order. Resets to the start once the full list is used."""
-    used = get_used_topics()
-    used_for_cat = used.get(category, [])
-    for t in topics:
-        if name_fn(t) not in used_for_cat:
-            save_used_topic(category, name_fn(t))
-            return t
-    # Whole list has been used - reset and restart from Day 1
-    used[category] = []
-    with open(USED_TOPICS_LOG, "w") as f:
-        json.dump(used, f)
-    save_used_topic(category, name_fn(topics[0]))
-    return topics[0]
-
-def get_extra_context(category):
+def get_extra_context(category, posts):
+    """(instruction, topic) for a category with a topic list, else None."""
     if category == "Tool Comparison":
-        topic = pick_unused_topic(
-            COMPARISON_TOPICS, "Tool Comparison",
-            lambda t: t[0] + " vs " + t[1]
-        )
-        return f"Write a detailed comparison of {topic[0]} vs {topic[1]} for {topic[2]}. Compare features, pricing, integrations and use cases. Be objective and fair to both tools.", topic[0] + " vs " + topic[1]
+        topic = pick_topic(COMPARISON_TOPICS, category, lambda t: t[0] + " vs " + t[1], posts)
+        if topic:
+            return f"Write a detailed comparison of {topic[0]} vs {topic[1]} for {topic[2]}. Compare features, pricing, integrations and use cases. Be objective and fair to both tools.", topic[0] + " vs " + topic[1]
     elif category == "Explainer":
-        topic = pick_unused_topic(
-            EXPLAINER_TOPICS, "Explainer",
-            lambda t: t[0]
-        )
-        return f"Write a clear, practical explainer on: {topic[0]}. Define the term, explain why it matters, give real examples and actionable takeaways.", topic[0]
+        topic = pick_topic(EXPLAINER_TOPICS, category, lambda t: t[0], posts)
+        if topic:
+            return f"Write a clear, practical explainer on: {topic[0]}. Define the term, explain why it matters, give real examples and actionable takeaways.", topic[0]
     elif category == "Deep Guide":
-        topic = pick_unused_topic(
-            GUIDE_TOPICS, "Deep Guide",
-            lambda t: t[0]
-        )
-        return f"Write a detailed, actionable guide on: {topic[0]}. Include frameworks, steps, examples and common mistakes to avoid. This should be genuinely useful, not generic.", topic[0]
+        topic = pick_topic(GUIDE_TOPICS, category, lambda t: t[0], posts)
+        if topic:
+            return f"Write a detailed, actionable guide on: {topic[0]}. Include frameworks, steps, examples and common mistakes to avoid. This should be genuinely useful, not generic.", topic[0]
     elif category == "Best Tools":
-        topic = pick_unused_topic(
-            BEST_TOOLS_TOPICS, "Best Tools",
-            lambda t: t[0]
-        )
-        return f"Write a best tools article: {topic[0]}. Give honest, specific opinions on each tool. Include pros, cons, pricing and who each tool is best for.", topic[0]
+        topic = pick_topic(BEST_TOOLS_TOPICS, category, lambda t: t[0], posts)
+        if topic:
+            return f"Write a best tools article: {topic[0]}. Give honest, specific opinions on each tool. Include pros, cons, pricing and who each tool is best for.", topic[0]
     elif category == "CRM Fundamentals":
-        topic = pick_sequential_topic(
-            CRM_FUNDAMENTALS_TOPICS, "CRM Fundamentals",
-            lambda t: t[0]
-        )
-        return f"Write a clear, beginner-friendly, in-depth explainer titled: {topic[0]}. Assume the reader is new to CRM software. Define the concept plainly, explain why it matters day to day, and give a concrete example of it in practice.", topic[0]
-    return "", ""
+        topic = pick_topic(CRM_FUNDAMENTALS_TOPICS, category, lambda t: t[0], posts, in_order=True)
+        if topic:
+            return f"Write a clear, beginner-friendly, in-depth explainer titled: {topic[0]}. Assume the reader is new to CRM software. Define the concept plainly, explain why it matters day to day, and give a concrete example of it in practice.", topic[0]
+    return None
 
+TOPIC_LIST_CATEGORIES = {"Tool Comparison", "Explainer", "Deep Guide", "Best Tools", "CRM Fundamentals"}
 
+def choose_assignment(posts, morning):
+    """(category, instruction, topic). Skips any category whose topics are all
+    covered, so it always ends on a new topic or a news-based piece."""
+    category = "CRM Fundamentals" if morning else get_next_category()
+    for _ in range(len(CATEGORY_ROTATION) + 1):
+        if category not in TOPIC_LIST_CATEGORIES:
+            return category, "", ""
+        found = get_extra_context(category, posts)
+        if found:
+            return category, found[0], found[1]
+        category = get_next_category()
+    raise RuntimeError("No category available")
 
 def get_next_category():
     try:
@@ -446,51 +441,17 @@ def load_news():
     with open("scraped_news.json", "r") as f:
         return json.load(f)
 
-def load_published_articles():
-    """Fallback only - used if the live site-wide query below fails.
-    Locally-tracked recent articles (title + slug + category), written to
-    by publisher.py after each successful publish."""
-    try:
-        with open(PUBLISHED_ARTICLES_LOG, "r", encoding="utf-8-sig") as f:
-            data = json.load(f)
-            return data if isinstance(data, list) else []
-    except Exception:
-        return []
-
 STOP_WORDS = {
     "the","a","an","is","are","for","and","or","to","of","in","on","with",
     "what","how","vs","your","you","best","from","this","that","does",
     "do","why","guide","complete","explained","every","all","new",
 }
 
-def fetch_all_site_articles():
-    """Live-queries WordPress for EVERY published post's title and slug -
-    the whole site's content, not just what this automation script has
-    published itself. This is what makes internal linking able to reach
-    old manually-written articles, comparisons published months ago,
-    anything - not just the last 60 auto-tracked entries."""
-    try:
-        query = "{ posts(first: 300, where: { status: PUBLISH }) { nodes { title slug } } }"
-        resp = requests.post(
-            "https://cms.crmdaily.co/graphql",
-            headers={"Content-Type": "application/json"},
-            json={"query": query},
-            timeout=15,
-        )
-        data  = resp.json()
-        nodes = data.get("data", {}).get("posts", {}).get("nodes", [])
-        articles = [{"title": n["title"], "slug": n["slug"]} for n in nodes if n.get("title") and n.get("slug")]
-        print(f"   Fetched {len(articles)} existing site articles for link matching")
-        return articles
-    except Exception as e:
-        print(f"   Could not fetch site articles for linking (using local fallback): {e}")
-        return []
-
 def score_relevance(title, keywords):
     title_words = set(re.findall(r"[a-z]+", title.lower()))
     return len(title_words & keywords)
 
-def pick_relevant_past_articles(topic_hint, category, limit=8):
+def pick_relevant_past_articles(topic_hint, category, posts, limit=8):
     """Picks the most topically relevant EXISTING articles anywhere on
     the site (via simple keyword overlap) as internal link candidates.
 
@@ -503,19 +464,18 @@ def pick_relevant_past_articles(topic_hint, category, limit=8):
     if not hint_words:
         return []
 
-    articles = fetch_all_site_articles()
-    if not articles:
-        articles = load_published_articles()
+    redirected = redirected_slugs()
+    articles = [p for p in posts if p["slug"] not in redirected]
 
     scored = [(score_relevance(a["title"], hint_words), a) for a in articles if a.get("slug")]
     scored = [s for s in scored if s[0] > 0]
     scored.sort(key=lambda x: x[0], reverse=True)
     return [a for _, a in scored[:limit]]
 
-def build_past_articles_prompt_block(topic_hint, category):
+def build_past_articles_prompt_block(topic_hint, category, posts):
     """Build a short list of real existing articles (from anywhere on the
     site) the model can optionally link to, if genuinely relevant."""
-    candidates = pick_relevant_past_articles(topic_hint, category)
+    candidates = pick_relevant_past_articles(topic_hint, category, posts)
     if not candidates:
         return ""
     lines = [
@@ -543,10 +503,13 @@ ARTICLE HTML:
 {content}"""
         msg = client.messages.create(
             model="claude-sonnet-4-6",
-            max_tokens=4500,
+            max_tokens=8000,
             messages=[{"role": "user", "content": edit_prompt}]
         )
         revised = msg.content[0].text.strip()
+        if msg.stop_reason == "max_tokens":
+            print("   Humanize pass was cut off - keeping original draft")
+            return content
         # Safety check: don't accept a pass that dropped links or shrank drastically
         original_links = len(re.findall(r'<a\s+href=', content))
         revised_links = len(re.findall(r'<a\s+href=', revised))
@@ -559,7 +522,7 @@ ARTICLE HTML:
         print(f"   Humanize pass error, keeping original draft: {e}")
         return content
 
-def generate_article(news_items):
+def generate_article(news_items, avoid_titles=()):
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
     news_context = "\n\n".join([
@@ -570,31 +533,23 @@ def generate_article(news_items):
     today          = datetime.now().strftime("%B %d, %Y")
     current_hour   = datetime.now().hour
 
-    # CRM Fundamentals is forced on the morning run (matches emailer.py's
-    # own "current_hour < 10" check for the 8am IST / UTC 2:30 slot) so it
-    # publishes every single day, in sequence. The evening run keeps
-    # consuming the normal 13-category rotation, once a day instead of
-    # twice - total articles/day stays at 2, no extra API cost from this
-    # part of the change (word count increase below is the real cost add).
-    if current_hour < 10:
-        forced_category = "CRM Fundamentals"
-    else:
-        forced_category = get_next_category()
+    # Raises if WordPress cannot be read. Publishing blind is how repeats happen.
+    posts = fetch_live_posts()
 
+    # The 8am IST run is 2:30 UTC (emailer.py uses the same check).
+    forced_category, extra_instruction, extra_topic = choose_assignment(posts, morning=current_hour < 10)
     print(f"   Category for this run: {forced_category}")
 
     internal_links_text = "\n".join([
         f"- {p['label']}: {p['url']}" for p in INTERNAL_PAGES
     ])
 
-    extra_instruction, extra_topic = get_extra_context(forced_category)
-
     # For news-based categories with no fixed topic list (CRM News, GTM
     # Strategy, RevOps Intelligence, Sales Tech, AI in Sales), extra_topic
     # is empty - fall back to the first news item's title as the topic
     # hint for relevance matching against existing site articles.
     topic_hint_for_linking = extra_topic or (news_items[0]["title"] if news_items else forced_category)
-    past_articles_block = build_past_articles_prompt_block(topic_hint_for_linking, forced_category)
+    past_articles_block = build_past_articles_prompt_block(topic_hint_for_linking, forced_category, posts)
 
     category_instructions = {
         "CRM News":            "Write a news article about the most significant CRM industry development in the news items. Be factual and neutral.",
@@ -613,6 +568,14 @@ def generate_article(news_items):
     writing_instruction = category_instructions.get(forced_category, category_instructions["CRM News"])
     if extra_instruction and forced_category in ["Tool Comparison", "Explainer", "Deep Guide", "Best Tools", "CRM Fundamentals"]:
         writing_instruction = extra_instruction
+
+    # Facts and their sources come first, so the article is written from them.
+    research_notes, sources = research(topic_hint_for_linking, writing_instruction, client)
+    if not extra_topic:
+        sources.update({item["link"]: item["title"] for item in news_items if item.get("link")})
+
+    similar = sorted(posts, key=lambda p: score_relevance(p["title"], set(re.findall(r"[a-z]+", topic_hint_for_linking.lower())) - STOP_WORDS), reverse=True)[:25]
+    existing_titles = "\n".join(f"- {t}" for t in [*avoid_titles, *(p["title"] for p in similar)])
 
     opening_styles = [
         "Open with a short, blunt one-sentence statement (under 10 words) before expanding.",
@@ -644,6 +607,18 @@ NEWS ITEMS:
 {news_context}
 
 WRITING TASK: {writing_instruction}
+
+RESEARCH NOTES (facts with their sources):
+{research_notes}
+
+ALREADY PUBLISHED (do not write any of these again, and do not reuse their titles with small changes):
+{existing_titles}
+
+SOURCE RULES (critical):
+- Link every price, statistic, date, product limit and study result to its source, using <a href="URL">descriptive words</a> on the claim itself.
+- Link at least 3 different outside sources, using only URLs from the research notes or news items above. Never write any other outside URL.
+- If you have no source for a specific number or claim, leave it out. Do not guess prices.
+- Do not add a Sources section. It is added automatically.
 
 HUMAN WRITING STYLE RULES (critical):
 - Vary sentence length deliberately: mix short 4-8 word sentences with longer 20-30 word sentences in the same paragraph. Do not let every sentence be roughly the same length.
@@ -721,7 +696,7 @@ CONTENT:
 - <strong> for key terms
 - <ul><li> for bullet points
 - <blockquote> for a real stat or data point from the news items (not an invented quote)
-- <a href="URL">anchor text</a> for 6-8 internal links - spread throughout the article
+- <a href="URL">anchor text</a> for 6-8 internal links and at least 3 source links - spread throughout the article
 Requirements:
 - Vary paragraph length - some 1-2 sentences, some 4-5 sentences
 - 5-7 sections with H2 headings
@@ -731,12 +706,12 @@ Requirements:
 - Do NOT include the title in the content
 - Do NOT add any markdown, only HTML tags
 - Use hyphen (-) not em dash everywhere
-- Internal links must be real URLs from the lists above - never invent a URL
+- Every link must be a real URL from the lists above - never invent a URL
 - Link glossary terms naturally when you first mention them in the article]"""
 
     message = client.messages.create(
         model="claude-sonnet-4-6",
-        max_tokens=4800,
+        max_tokens=8000,
         messages=[{"role": "user", "content": prompt}]
     )
 
@@ -769,7 +744,14 @@ Requirements:
     # Second pass: human editor-style rewrite to break up uniform AI cadence
     content = humanize_pass(content, client)
 
-    article["content"] = content
+    content, source_count = link_sources(content, sources)
+    print(f"   Linked {source_count} sources")
+    article["content"]      = content
+    article["source_count"] = source_count
+    article["topic"]        = extra_topic
+    article["duplicate_of"] = find_duplicate(article["title"], posts)
+    if article["duplicate_of"] or source_count < MIN_SOURCES:
+        return article  # main.py will not publish this, so skip the image
 
     article["featured_image_url"] = get_pexels_image(article["title"], article["category"], client)
 

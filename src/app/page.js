@@ -12,15 +12,8 @@ export const metadata = {
 };
 
 export default async function HomePage() {
-  let articles = [];
-  try {
-   
-    articles = await getPosts(1000);
-    console.log('SSR homepage: fetched', articles.length, 'articles');
-  } catch (e) {
-    console.error('SSR homepage error:', e.message);
-    articles = [];
-  }
+  // The homepage shows one lead story and a grid of 12.
+  const articles = await getPosts(13);
   return (
     <Suspense fallback={null}>
       <HomeClient prefetchedArticles={articles} />
